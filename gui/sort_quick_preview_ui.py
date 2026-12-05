@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QEvent, QRectF, QSize, Qt, QUrl, Signal
 from PySide6.QtGui import QColor, QImageReader, QPainter, QPalette, QPen, QPixmap
-from PySide6.QtWidgets import QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
@@ -69,9 +69,13 @@ class PreviewFanWidget(QWidget):
         if self._quick is None or self._root is None:
             return
         theme = self.theme_provider()
-        bg = QColor(theme.get('panel_bg', ''))
+        # panel_bg can be a QSS gradient, which QColor cannot parse.
+        # Use the theme's solid panel color before the native palette.
+        bg = QColor(theme.get("panel_bg", ""))
         if not bg.isValid():
-            bg = self.palette().color(QPalette.ColorRole.Base)
+            bg = QColor(theme.get("bg_panel", ""))
+        if not bg.isValid():
+            bg = QApplication.palette().color(QPalette.ColorRole.Base)
         accent = QColor(theme.get('accent', ''))
         if not accent.isValid():
             accent = self.palette().color(QPalette.ColorRole.Highlight)
