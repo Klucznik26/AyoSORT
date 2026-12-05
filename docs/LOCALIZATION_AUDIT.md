@@ -1,0 +1,52 @@
+# AyoSORT localization audit
+
+Date: 2026-12-05. Baseline: `6235d1a` (experiment/qtquick).
+Application version remains 1.8.1.
+
+## Findings and repairs
+
+The baseline had 49 base JSON files with 128 entries each; no missing base
+keys compared with English, but all 47 locales other than English and Polish
+contained untranslated full messages. Fifteen had substantial English UI
+sections. The completion message incorrectly claimed that files were moved.
+The invalid category name error had no catalog entry.
+
+All 49 base catalogs were repaired. Common terminology and language names
+were aligned with AyoUP's catalogs (commit `6ad8110`), with targeted
+SORT-specific translations for completion, undo, comparison, session recovery,
+category validation, drag-and-drop and missing base UI sections. Legacy viewer
+labels reuse the existing localized button names. Added four Qt file-system
+headers and localized six navigation tooltips in each locale. Category
+validation no longer appends an untranslated validation exception. OS errors
+may still include system-generated diagnostic text.
+
+## Inventory
+
+- 49 base catalogs, 133 entries each (6,517 raw entries).
+- Four auxiliary catalogs: 7 theme names, 7 action names, 4 queue names,
+  6 file-dialog labels per locale (1,176 raw entries).
+- The effective settings translation map contains 147 keys per locale; four
+  queue-order labels are read separately. Six theme names overlap the base
+  catalogs by design.
+- 49 locales were checked in three repository-read batches for base key parity
+  and placeholder parity after the initial repairs. Remaining English About
+  labels and two Maltese language labels were then corrected; regression tests
+  include explicit allowances for same-spelling cognates and language names.
+- Directory headers and navigation now consume localized labels without changing
+  sorting logic.
+
+## Release gate status
+
+AI-assisted catalog repair and structural review, **not native-speaker
+certification**. Automated regression tests were added but have not yet been
+executed in the Fedora/Qt runtime. The mandatory release gate remains open:
+run the full tests, launch each locale, review wording/terminology and layout
+including long labels and Hindi glyph coverage. Review Qt-generated context
+menus, message box buttons and platform/OS diagnostic strings separately;
+they are not all controlled by the application catalogs. Stable English
+automatic-output directory names are an intentional filesystem convention.
+No AppImage or tag change was made.
+
+```bash
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python3 -m unittest discover -s tests -v
+```

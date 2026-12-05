@@ -55,7 +55,7 @@ LANGUAGES = [
     ("Oʻzbekcha", "uz", "🇺🇿"),
     ("Тоҷикӣ", "tg", "🇹🇯"),
     ("Moldovenească", "mo", "🇲🇩"),
-    ("Hindi", "hi", "🇮🇳"),
+    ("हिन्दी", "hi", "🇮🇳"),
     ("Crnogorski", "cg", "🇲🇪"),
     ("Medžuslovjansky", "isv", "🌍"),
 ]
@@ -265,7 +265,7 @@ class SettingsLogic:
         try:
             translations = json.loads(json_file.read_text(encoding="utf-8"))
             if isinstance(translations, dict):
-                for catalog in ("ayo_theme_names.json", "sort_action_names.json"):
+                for catalog in ("ayo_theme_names.json", "sort_action_names.json", "sort_dialog_names.json"):
                     catalog_path = SettingsLogic.base_dir() / "assets" / catalog
                     try:
                         names = json.loads(catalog_path.read_text(encoding="utf-8"))

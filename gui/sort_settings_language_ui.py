@@ -118,7 +118,7 @@ POLISH_LANGUAGE_NAMES = {
 }
 
 SAFE_NATIVE_LABELS = {
-    "hi": "Hindi",
+    "hi": "हिन्दी",
 }
 
 

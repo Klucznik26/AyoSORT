@@ -39,6 +39,8 @@ class DirectoryDialogTests(unittest.TestCase):
                         self.assertEqual(dialog.labelText(QFileDialog.DialogLabel.Accept), "Utwórz")
                         self.assertEqual(dialog.labelText(QFileDialog.DialogLabel.Reject), "Anuluj")
                         self.assertIn("QHeaderView::section", dialog.styleSheet())
+                        self.assertEqual(dialog.proxyModel().headerData(0, Qt.Orientation.Horizontal), "Nazwa")
+                        self.assertEqual(dialog.proxyModel().headerData(1, Qt.Orientation.Horizontal), "Rozmiar")
                         for name in ("backButton", "forwardButton", "toParentButton",
                                      "newFolderButton", "listModeButton", "detailModeButton"):
                             button = dialog.findChild(QToolButton, name)
@@ -62,3 +64,23 @@ class DirectoryDialogTests(unittest.TestCase):
             self.assertEqual(dialog.labelText(QFileDialog.DialogLabel.Accept), "Wybierz")
         finally:
             dialog.close()
+
+    def test_headers_and_navigation_use_selected_locale(self):
+        for _, code, _ in SettingsLogic.get_languages():
+            with self.subTest(locale=code):
+                def tr(key, language=code):
+                    return SettingsLogic.tr(key, lang_code=language)
+                dialog = create_directory_dialog(None, "dialog_select_title", "dialog_select_accept",
+                                                 theme_name="dark", translate=tr)
+                try:
+                    for col, key in enumerate(("qt_name", "qt_size", "qt_type", "qt_date_modified")):
+                        self.assertEqual(dialog.proxyModel().headerData(col, Qt.Orientation.Horizontal), tr(key))
+                    for name, key in (("backButton", "qt_back"), ("forwardButton", "qt_forward"),
+                                      ("toParentButton", "qt_parent"), ("newFolderButton", "qt_new_folder"),
+                                      ("listModeButton", "qt_list_view"), ("detailModeButton", "qt_detail_view")):
+                        button = dialog.findChild(QToolButton, name)
+                        self.assertIsNotNone(button)
+                        self.assertEqual(button.toolTip(), tr(key))
+                finally:
+                    dialog.close()
+                    dialog.deleteLater()

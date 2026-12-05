@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 """The AyoUP directory picker design, using AyoSORT's theme and translations."""
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QIdentityProxyModel, QSize, Qt
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QFileDialog, QToolButton
 
@@ -18,6 +18,29 @@ _SHAPES = {
     "detailModeButton": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/>',
 }
 
+_NAVIGATION_KEYS = {
+    "backButton": "qt_back",
+    "forwardButton": "qt_forward",
+    "toParentButton": "qt_parent",
+    "newFolderButton": "qt_new_folder",
+    "listModeButton": "qt_list_view",
+    "detailModeButton": "qt_detail_view",
+}
+
+
+class LocalizedDirectoryModel(QIdentityProxyModel):
+    """Translate visible file-system headers without changing sort or paths."""
+    _headers = ("qt_name", "qt_size", "qt_type", "qt_date_modified")
+
+    def __init__(self, translate, parent=None):
+        super().__init__(parent)
+        self._translate = translate
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if (orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole
+                and 0 <= section < len(self._headers)):
+            return self._translate(self._headers[section])
+        return super().headerData(section, orientation, role)
 
 
 def create_directory_dialog(parent, title_key, accept_key, *, theme_name=None, translate=None):
@@ -29,6 +52,8 @@ def create_directory_dialog(parent, title_key, accept_key, *, theme_name=None, t
     dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptOpen)
     dialog.setOption(QFileDialog.Option.ShowDirsOnly, True)
     dialog.setModal(True)
+    dialog._localized_model = LocalizedDirectoryModel(tr, dialog)
+    dialog.setProxyModel(dialog._localized_model)
     for label, key in (
         (QFileDialog.DialogLabel.LookIn, "dialog_look_in"),
         (QFileDialog.DialogLabel.FileName, "dialog_file_name"),
@@ -72,6 +97,9 @@ def create_directory_dialog(parent, title_key, accept_key, *, theme_name=None, t
         button = dialog.findChild(QToolButton, name)
         if button is None:
             continue
+        label = tr(_NAVIGATION_KEYS[name])
+        button.setToolTip(label)
+        button.setAccessibleName(label)
         button.setIcon(_navigation_icon(shape, normal, active, selected, disabled))
         button.setIconSize(QSize(20, 20))
         button.setMinimumSize(30, 30)

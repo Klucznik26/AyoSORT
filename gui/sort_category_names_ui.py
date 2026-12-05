@@ -124,16 +124,13 @@ class CategoryNamesUI(QDialog):
                     "bad": self.bad_input.text(),
                 }
             )
-        except (OSError, ValueError) as exc:
-            QMessageBox.warning(
-                self,
-                SettingsLogic.tr("error_title", "Error"),
-                SettingsLogic.tr(
-                    "msg_invalid_category_names",
-                    "Category names must be different and cannot be “.” or “..”.",
-                )
-                + f"\n\n{exc}",
-            )
+        except ValueError:
+            QMessageBox.warning(self, SettingsLogic.tr("error_title"),
+                                SettingsLogic.tr("msg_invalid_category_names"))
+            return
+        except OSError as exc:
+            QMessageBox.warning(self, SettingsLogic.tr("error_title"),
+                                SettingsLogic.tr("msg_error_access").format(e=exc))
             return
         super().accept()
 

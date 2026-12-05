@@ -1,0 +1,394 @@
+{
+  "az": {
+    "qt_back": "Geri",
+    "qt_forward": "İrəli",
+    "qt_parent": "Üst qovluq",
+    "qt_new_folder": "Yeni qovluq",
+    "qt_list_view": "Siyahı görünüşü",
+    "qt_detail_view": "Ətraflı görünüş"
+  },
+  "bg": {
+    "qt_back": "Назад",
+    "qt_forward": "Напред",
+    "qt_parent": "Едно ниво нагоре",
+    "qt_new_folder": "Нова папка",
+    "qt_list_view": "Списък",
+    "qt_detail_view": "Подробен изглед"
+  },
+  "bs": {
+    "qt_back": "Nazad",
+    "qt_forward": "Naprijed",
+    "qt_parent": "Nadređena mapa",
+    "qt_new_folder": "Nova mapa",
+    "qt_list_view": "Prikaz liste",
+    "qt_detail_view": "Detaljni prikaz"
+  },
+  "ca": {
+    "qt_back": "Enrere",
+    "qt_forward": "Endavant",
+    "qt_parent": "Carpeta superior",
+    "qt_new_folder": "Carpeta nova",
+    "qt_list_view": "Vista de llista",
+    "qt_detail_view": "Vista detallada"
+  },
+  "cg": {
+    "qt_back": "Nazad",
+    "qt_forward": "Naprijed",
+    "qt_parent": "Nadređeni folder",
+    "qt_new_folder": "Novi folder",
+    "qt_list_view": "Prikaz liste",
+    "qt_detail_view": "Detaljni prikaz"
+  },
+  "co": {
+    "qt_back": "Indietro",
+    "qt_forward": "In avanti",
+    "qt_parent": "Cartulare superiore",
+    "qt_new_folder": "Cartulare novu",
+    "qt_list_view": "Vista lista",
+    "qt_detail_view": "Vista dettagliata"
+  },
+  "cs": {
+    "qt_back": "Zpět",
+    "qt_forward": "Vpřed",
+    "qt_parent": "Nadřazená složka",
+    "qt_new_folder": "Nová složka",
+    "qt_list_view": "Seznam",
+    "qt_detail_view": "Podrobnosti"
+  },
+  "da": {
+    "qt_back": "Tilbage",
+    "qt_forward": "Frem",
+    "qt_parent": "Overordnet mappe",
+    "qt_new_folder": "Ny mappe",
+    "qt_list_view": "Listevisning",
+    "qt_detail_view": "Detaljevisning"
+  },
+  "de": {
+    "qt_back": "Zurück",
+    "qt_forward": "Vorwärts",
+    "qt_parent": "Übergeordneter Ordner",
+    "qt_new_folder": "Neuer Ordner",
+    "qt_list_view": "Listenansicht",
+    "qt_detail_view": "Detailansicht"
+  },
+  "el": {
+    "qt_back": "Πίσω",
+    "qt_forward": "Εμπρός",
+    "qt_parent": "Γονικός φάκελος",
+    "qt_new_folder": "Νέος φάκελος",
+    "qt_list_view": "Προβολή λίστας",
+    "qt_detail_view": "Λεπτομερής προβολή"
+  },
+  "en": {
+    "qt_back": "Back",
+    "qt_forward": "Forward",
+    "qt_parent": "Parent folder",
+    "qt_new_folder": "New folder",
+    "qt_list_view": "List view",
+    "qt_detail_view": "Detailed view"
+  },
+  "es": {
+    "qt_back": "Atrás",
+    "qt_forward": "Adelante",
+    "qt_parent": "Carpeta superior",
+    "qt_new_folder": "Nueva carpeta",
+    "qt_list_view": "Vista de lista",
+    "qt_detail_view": "Vista detallada"
+  },
+  "et": {
+    "qt_back": "Tagasi",
+    "qt_forward": "Edasi",
+    "qt_parent": "Ülemkaust",
+    "qt_new_folder": "Uus kaust",
+    "qt_list_view": "Loendivaade",
+    "qt_detail_view": "Üksikasjalik vaade"
+  },
+  "eu": {
+    "qt_back": "Atzera",
+    "qt_forward": "Aurrera",
+    "qt_parent": "Guraso-karpeta",
+    "qt_new_folder": "Karpeta berria",
+    "qt_list_view": "Zerrenda-ikuspegia",
+    "qt_detail_view": "Xehetasunen ikuspegia"
+  },
+  "fi": {
+    "qt_back": "Takaisin",
+    "qt_forward": "Eteenpäin",
+    "qt_parent": "Ylempi kansio",
+    "qt_new_folder": "Uusi kansio",
+    "qt_list_view": "Luettelonäkymä",
+    "qt_detail_view": "Yksityiskohtainen näkymä"
+  },
+  "fr": {
+    "qt_back": "Précédent",
+    "qt_forward": "Suivant",
+    "qt_parent": "Dossier parent",
+    "qt_new_folder": "Nouveau dossier",
+    "qt_list_view": "Vue en liste",
+    "qt_detail_view": "Vue détaillée"
+  },
+  "ga": {
+    "qt_back": "Siar",
+    "qt_forward": "Ar aghaidh",
+    "qt_parent": "Máthairfhillteán",
+    "qt_new_folder": "Fillteán nua",
+    "qt_list_view": "Amharc liosta",
+    "qt_detail_view": "Amharc mionsonraithe"
+  },
+  "gl": {
+    "qt_back": "Atrás",
+    "qt_forward": "Adiante",
+    "qt_parent": "Cartafol superior",
+    "qt_new_folder": "Novo cartafol",
+    "qt_list_view": "Vista de lista",
+    "qt_detail_view": "Vista detallada"
+  },
+  "hi": {
+    "qt_back": "पीछे",
+    "qt_forward": "आगे",
+    "qt_parent": "मूल फ़ोल्डर",
+    "qt_new_folder": "नया फ़ोल्डर",
+    "qt_list_view": "सूची दृश्य",
+    "qt_detail_view": "विस्तृत दृश्य"
+  },
+  "hr": {
+    "qt_back": "Natrag",
+    "qt_forward": "Naprijed",
+    "qt_parent": "Nadređena mapa",
+    "qt_new_folder": "Nova mapa",
+    "qt_list_view": "Prikaz popisa",
+    "qt_detail_view": "Detaljni prikaz"
+  },
+  "hu": {
+    "qt_back": "Vissza",
+    "qt_forward": "Előre",
+    "qt_parent": "Szülőmappa",
+    "qt_new_folder": "Új mappa",
+    "qt_list_view": "Listanézet",
+    "qt_detail_view": "Részletes nézet"
+  },
+  "hy": {
+    "qt_back": "Հետ",
+    "qt_forward": "Առաջ",
+    "qt_parent": "Վերադաս պանակ",
+    "qt_new_folder": "Նոր պանակ",
+    "qt_list_view": "Ցանկի տեսք",
+    "qt_detail_view": "Մանրամասն տեսք"
+  },
+  "is": {
+    "qt_back": "Til baka",
+    "qt_forward": "Áfram",
+    "qt_parent": "Yfirmappa",
+    "qt_new_folder": "Ný mappa",
+    "qt_list_view": "Listayfirlit",
+    "qt_detail_view": "Ítarlegt yfirlit"
+  },
+  "isv": {
+    "qt_back": "Nazad",
+    "qt_forward": "Vpered",
+    "qt_parent": "Vyšša papka",
+    "qt_new_folder": "Nova papka",
+    "qt_list_view": "Spisok",
+    "qt_detail_view": "Podrobny pogled"
+  },
+  "it": {
+    "qt_back": "Indietro",
+    "qt_forward": "Avanti",
+    "qt_parent": "Cartella superiore",
+    "qt_new_folder": "Nuova cartella",
+    "qt_list_view": "Vista elenco",
+    "qt_detail_view": "Vista dettagliata"
+  },
+  "ja": {
+    "qt_back": "戻る",
+    "qt_forward": "進む",
+    "qt_parent": "親フォルダー",
+    "qt_new_folder": "新しいフォルダー",
+    "qt_list_view": "一覧表示",
+    "qt_detail_view": "詳細表示"
+  },
+  "ka": {
+    "qt_back": "უკან",
+    "qt_forward": "წინ",
+    "qt_parent": "ზედა საქაღალდე",
+    "qt_new_folder": "ახალი საქაღალდე",
+    "qt_list_view": "სიის ხედი",
+    "qt_detail_view": "დეტალური ხედი"
+  },
+  "kk": {
+    "qt_back": "Артқа",
+    "qt_forward": "Алға",
+    "qt_parent": "Жоғарғы қалта",
+    "qt_new_folder": "Жаңа қалта",
+    "qt_list_view": "Тізім көрінісі",
+    "qt_detail_view": "Толық көрініс"
+  },
+  "lb": {
+    "qt_back": "Zeréck",
+    "qt_forward": "Virun",
+    "qt_parent": "Iwwergeuerdenten Dossier",
+    "qt_new_folder": "Neien Dossier",
+    "qt_list_view": "Lëschtenusiicht",
+    "qt_detail_view": "Detailusiicht"
+  },
+  "lt": {
+    "qt_back": "Atgal",
+    "qt_forward": "Pirmyn",
+    "qt_parent": "Aukštesnis aplankas",
+    "qt_new_folder": "Naujas aplankas",
+    "qt_list_view": "Sąrašo rodinys",
+    "qt_detail_view": "Išsamus rodinys"
+  },
+  "lv": {
+    "qt_back": "Atpakaļ",
+    "qt_forward": "Uz priekšu",
+    "qt_parent": "Augstāka līmeņa mape",
+    "qt_new_folder": "Jauna mape",
+    "qt_list_view": "Saraksta skats",
+    "qt_detail_view": "Detalizēts skats"
+  },
+  "mk": {
+    "qt_back": "Назад",
+    "qt_forward": "Напред",
+    "qt_parent": "Надредена папка",
+    "qt_new_folder": "Нова папка",
+    "qt_list_view": "Приказ на список",
+    "qt_detail_view": "Детален приказ"
+  },
+  "mo": {
+    "qt_back": "Înapoi",
+    "qt_forward": "Înainte",
+    "qt_parent": "Dosar părinte",
+    "qt_new_folder": "Dosar nou",
+    "qt_list_view": "Vizualizare listă",
+    "qt_detail_view": "Vizualizare detaliată"
+  },
+  "mt": {
+    "qt_back": "Lura",
+    "qt_forward": "’Il quddiem",
+    "qt_parent": "Folder ġenitur",
+    "qt_new_folder": "Folder ġdid",
+    "qt_list_view": "Veduta tal-lista",
+    "qt_detail_view": "Veduta dettaljata"
+  },
+  "nl": {
+    "qt_back": "Terug",
+    "qt_forward": "Vooruit",
+    "qt_parent": "Bovenliggende map",
+    "qt_new_folder": "Nieuwe map",
+    "qt_list_view": "Lijstweergave",
+    "qt_detail_view": "Detailweergave"
+  },
+  "no": {
+    "qt_back": "Tilbake",
+    "qt_forward": "Frem",
+    "qt_parent": "Overordnet mappe",
+    "qt_new_folder": "Ny mappe",
+    "qt_list_view": "Listevisning",
+    "qt_detail_view": "Detaljvisning"
+  },
+  "pl": {
+    "qt_back": "Wstecz",
+    "qt_forward": "Dalej",
+    "qt_parent": "Folder nadrzędny",
+    "qt_new_folder": "Nowy folder",
+    "qt_list_view": "Widok listy",
+    "qt_detail_view": "Widok szczegółowy"
+  },
+  "pt": {
+    "qt_back": "Voltar",
+    "qt_forward": "Avançar",
+    "qt_parent": "Pasta superior",
+    "qt_new_folder": "Nova pasta",
+    "qt_list_view": "Vista de lista",
+    "qt_detail_view": "Vista detalhada"
+  },
+  "ro": {
+    "qt_back": "Înapoi",
+    "qt_forward": "Înainte",
+    "qt_parent": "Dosar părinte",
+    "qt_new_folder": "Dosar nou",
+    "qt_list_view": "Vizualizare listă",
+    "qt_detail_view": "Vizualizare detaliată"
+  },
+  "sk": {
+    "qt_back": "Späť",
+    "qt_forward": "Vpred",
+    "qt_parent": "Nadradený priečinok",
+    "qt_new_folder": "Nový priečinok",
+    "qt_list_view": "Zoznam",
+    "qt_detail_view": "Podrobné zobrazenie"
+  },
+  "sl": {
+    "qt_back": "Nazaj",
+    "qt_forward": "Naprej",
+    "qt_parent": "Nadrejena mapa",
+    "qt_new_folder": "Nova mapa",
+    "qt_list_view": "Seznam",
+    "qt_detail_view": "Podroben prikaz"
+  },
+  "sq": {
+    "qt_back": "Prapa",
+    "qt_forward": "Përpara",
+    "qt_parent": "Dosja prind",
+    "qt_new_folder": "Dosje e re",
+    "qt_list_view": "Pamje liste",
+    "qt_detail_view": "Pamje e hollësishme"
+  },
+  "sr": {
+    "qt_back": "Назад",
+    "qt_forward": "Напред",
+    "qt_parent": "Надређена фасцикла",
+    "qt_new_folder": "Нова фасцикла",
+    "qt_list_view": "Приказ листе",
+    "qt_detail_view": "Детаљан приказ"
+  },
+  "sv": {
+    "qt_back": "Bakåt",
+    "qt_forward": "Framåt",
+    "qt_parent": "Överordnad mapp",
+    "qt_new_folder": "Ny mapp",
+    "qt_list_view": "Listvy",
+    "qt_detail_view": "Detaljvy"
+  },
+  "sw": {
+    "qt_back": "Nyuma",
+    "qt_forward": "Mbele",
+    "qt_parent": "Folda mama",
+    "qt_new_folder": "Folda mpya",
+    "qt_list_view": "Mwonekano wa orodha",
+    "qt_detail_view": "Mwonekano wa kina"
+  },
+  "tg": {
+    "qt_back": "Ба қафо",
+    "qt_forward": "Ба пеш",
+    "qt_parent": "Ҷузвдони болоӣ",
+    "qt_new_folder": "Ҷузвдони нав",
+    "qt_list_view": "Намуди рӯйхат",
+    "qt_detail_view": "Намуди муфассал"
+  },
+  "tr": {
+    "qt_back": "Geri",
+    "qt_forward": "İleri",
+    "qt_parent": "Üst klasör",
+    "qt_new_folder": "Yeni klasör",
+    "qt_list_view": "Liste görünümü",
+    "qt_detail_view": "Ayrıntılı görünüm"
+  },
+  "uk": {
+    "qt_back": "Назад",
+    "qt_forward": "Уперед",
+    "qt_parent": "Батьківська тека",
+    "qt_new_folder": "Нова тека",
+    "qt_list_view": "Перелік",
+    "qt_detail_view": "Докладний вигляд"
+  },
+  "uz": {
+    "qt_back": "Orqaga",
+    "qt_forward": "Oldinga",
+    "qt_parent": "Yuqori jild",
+    "qt_new_folder": "Yangi jild",
+    "qt_list_view": "Ro‘yxat ko‘rinishi",
+    "qt_detail_view": "Batafsil ko‘rinish"
+  }
+}
