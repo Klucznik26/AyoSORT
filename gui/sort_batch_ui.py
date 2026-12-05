@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QAbstractButton, QComboBox, QFrame, QHBoxLayout, Q
 from core.sort_automatic_logic import AUTO_MODES
 from core.sort_icon_crop_logic import crop_alpha_pixmap
 from core.sort_settings_logic import SettingsLogic
+from gui.sort_mode_selector_ui import SortModeSelector
 
 
 class SortIconButton(QAbstractButton):
@@ -143,7 +144,7 @@ class BatchUI(QFrame):
         layout.addLayout(sort_layout)
 
         # Independent automatic classification, never triggered by selection alone.
-        self.sort_mode_selector = QComboBox(self)
+        self.sort_mode_selector = SortModeSelector(self)
         self.sort_mode_selector.setObjectName("sortModeSelector")
         self.sort_mode_selector.setMinimumHeight(36)
         self.sort_mode_selector.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
