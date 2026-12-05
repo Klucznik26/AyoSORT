@@ -107,7 +107,7 @@ class SettingsUI(QFrame):
             button.setIconSize(QSize(32, 32))
 
     def _set_logo_icon(self, button: QPushButton):
-        path = Path(__file__).resolve().parent.parent / "assets" / "ASORT.png"
+        path = SettingsLogic.base_dir() / "assets" / "ASORT.png"
         if path.exists():
             pixmap = QPixmap(str(path))
             if not pixmap.isNull():

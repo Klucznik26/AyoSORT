@@ -17,6 +17,15 @@ class SteelPanelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
+    def test_all_sidebar_icons_load(self):
+        widget = SettingsUI("1.8.1")
+        try:
+            widget._load_icons()
+            for button in (widget.btn_info, widget.btn_language, widget.btn_theme, widget.btn_close):
+                self.assertFalse(button.icon().isNull(), button.toolTip())
+        finally:
+            widget.close()
+
     def test_sidebar_fallback_preserves_controls(self):
         with patch.dict(os.environ, {"AYOSORT_STEEL": "0"}):
             widget = SettingsUI("1.8.1")
