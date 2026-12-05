@@ -11,7 +11,7 @@ from tools.build_release import APP_VERSION as ARCHIVE_VERSION
 
 class ReleaseVersionTests(unittest.TestCase):
     def test_version_consistency(self):
-        self.assertEqual(APP_VERSION, "1.8.5")
+        self.assertEqual(APP_VERSION, "1.9.0")
         self.assertEqual(MainUI.VERSION, APP_VERSION)
         self.assertEqual(ARCHIVE_VERSION, APP_VERSION)
         root = Path(__file__).resolve().parent.parent

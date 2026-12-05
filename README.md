@@ -1,4 +1,4 @@
-# AyoSORT 1.8.5 – Intelligent Image Sorting 🚀🖼️
+# AyoSORT 1.9.0 – Intelligent Image Sorting 🚀🖼️
 
 [![CI](https://github.com/Klucznik26/AyoSORT/actions/workflows/ci.yml/badge.svg)](https://github.com/Klucznik26/AyoSORT/actions/workflows/ci.yml)
 
@@ -13,7 +13,7 @@ Part of the **Ayo Ecosystem**.
 ## 📸 Interface preview (1.8.1 archive)
 
 The screenshots below are retained from version 1.8.1 and do not show the
-redesigned 1.8.5 interface. The updated gallery is pending.
+current 1.9.0 interface. The updated gallery is pending.
 
 ### Main Interface Themes
 
@@ -32,6 +32,12 @@ redesigned 1.8.5 interface. The updated gallery is pending.
 | <img src="screenshots/select_theme.png" alt="AyoSORT 1.8.1 theme selector" width="450"> | <img src="screenshots/language_selection.png" alt="AyoSORT 1.8.1 language selector with vector flags" width="450"> |
 
 ---
+
+## 🆕 What's New in 1.9.0
+
+* Shared 1050 × 700 client size, single 10 px outer margin, 10 px panel spacing and 270 px right column.
+* Removed the bottom status bar; automatic sorting progress and completion are shown on the Sort button.
+* All 64 tests passed on Fedora in 1.751 seconds at `d6e1b6b` before the version bump. See [1.9.0 development milestone](docs/RELEASE_1.9.0.md). Publication gates remain open.
 
 ## 🆕 What's New in 1.8.5
 
