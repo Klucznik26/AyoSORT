@@ -4,8 +4,12 @@ import os
 import unittest
 from unittest.mock import patch
 
+from PySide6.QtCore import QEvent, QSize
+from PySide6.QtGui import QIcon, QImage
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
 
+from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
 from gui.sort_settings_ui import SettingsUI
 
@@ -23,6 +27,30 @@ class SteelPanelTests(unittest.TestCase):
             widget._load_icons()
             for button in (widget.btn_info, widget.btn_language, widget.btn_theme, widget.btn_close):
                 self.assertFalse(button.icon().isNull(), button.toolTip())
+        finally:
+            widget.close()
+
+    def test_svg_icons_and_hover_sizes_match_ayoup(self):
+        widget = SettingsUI("1.8.1")
+        try:
+            widget._load_icons()
+            for button, stem in (
+                (widget.btn_language, "languages"),
+                (widget.btn_theme, "settings"),
+                (widget.btn_close, "exit"),
+            ):
+                path = SettingsLogic.base_dir() / "assets" / "icons" / f"{stem}_outline.svg"
+                self.assertTrue(QSvgRenderer(str(path)).isValid())
+                self.assertEqual(button.iconSize(), QSize(32, 32))
+                expected = QIcon(str(path)).pixmap(QSize(32, 32)).toImage()
+                actual = button.icon().pixmap(QSize(32, 32)).toImage()
+                self.assertFalse(actual.isNull())
+                self.assertEqual(actual.convertToFormat(QImage.Format.Format_ARGB32),
+                                 expected.convertToFormat(QImage.Format.Format_ARGB32))
+                widget.eventFilter(button, QEvent(QEvent.Type.Enter))
+                self.assertEqual(button.iconSize(), QSize(35, 35))
+                widget.eventFilter(button, QEvent(QEvent.Type.Leave))
+                self.assertEqual(button.iconSize(), QSize(32, 32))
         finally:
             widget.close()
 

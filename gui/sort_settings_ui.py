@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
-from PySide6.QtCore import QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import QApplication, QFrame, QMessageBox, QPushButton, QVBoxLayout
 
@@ -87,24 +87,47 @@ class SettingsUI(QFrame):
         button.setObjectName("iconButton")
         button.setFixedSize(44, 44)
         button.setProperty("sortSidebarOrbit", True)
+        button.installEventFilter(self)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         return button
 
+    def eventFilter(self, obj, event):
+        if event.type() in (QEvent.Type.Enter, QEvent.Type.Leave):
+            hovered = event.type() == QEvent.Type.Enter
+            if obj is self.btn_info:
+                size = 43 if hovered else 39
+            elif obj in (self.btn_language, self.btn_theme, self.btn_close):
+                size = 35 if hovered else 32
+            else:
+                return super().eventFilter(obj, event)
+            obj.setIconSize(QSize(size, size))
+        return super().eventFilter(obj, event)
+
     def _load_icons(self):
         self._set_logo_icon(self.btn_info)
-        self._set_icon(self.btn_language, "languages.png")
-        self._set_icon(self.btn_theme, "settings.png")
-        self._set_icon(self.btn_close, "exit.png")
+        self._set_icon(self.btn_language, "languages", "🌐\uFE0E")
+        self._set_icon(self.btn_theme, "settings", "⚙")
+        self._set_icon(self.btn_close, "exit", "⏻")
 
-    def _set_icon(self, button: QPushButton, filename: str):
-        path = SettingsLogic.base_dir() / "assets" / "icons" / filename
-        if not path.exists():
-            return
-        pixmap = QPixmap(str(path))
-        cropped = crop_alpha_pixmap(pixmap)
-        if not cropped.isNull():
-            button.setIcon(QIcon(cropped))
+    def _set_icon(self, button: QPushButton, stem: str, fallback: str):
+        directory = SettingsLogic.base_dir() / "assets" / "icons"
+        svg = directory / f"{stem}_outline.svg"
+        if svg.is_file():
+            icon = QIcon(str(svg))
+            if not icon.pixmap(QSize(32, 32)).isNull():
+                button.setText("")
+                button.setIcon(icon)
+                button.setIconSize(QSize(32, 32))
+                return
+
+        pixmap = QPixmap(str(directory / f"{stem}.png"))
+        if not pixmap.isNull():
+            button.setText("")
+            button.setIcon(QIcon(crop_alpha_pixmap(pixmap)))
             button.setIconSize(QSize(32, 32))
+        else:
+            button.setIcon(QIcon())
+            button.setText(fallback)
 
     def _set_logo_icon(self, button: QPushButton):
         path = SettingsLogic.base_dir() / "assets" / "ASORT.png"
