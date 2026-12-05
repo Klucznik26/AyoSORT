@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 import re
+import stat
+from uuid import uuid4
 from pathlib import Path
 from typing import ClassVar
 
+from core.sort_automatic_logic import AUTO_MODES, classify_image
 from core.sort_batch_files import BatchFiles
 from core.sort_settings_logic import SettingsLogic
 
@@ -15,7 +18,7 @@ class DestinationUnavailableError(OSError):
 class BatchLogic:
     category_order: ClassVar[tuple[str, ...]] = ("good", "mid", "bad")
     image_extensions: ClassVar[frozenset[str]] = frozenset(
-        {".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tif", ".tiff", ".ico"}
+        {".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tif", ".tiff", ".ico", ".avif"}
     )
 
     SORT_MODES = (
@@ -122,6 +125,7 @@ class BatchLogic:
                     "source": str(action["source"]),
                     "destination": str(action["destination"]),
                     "destination_signature": list(action["destination_signature"]),
+                    **({"auto_group": action["auto_group"]} if action.get("auto_group") else {}),
                 }
                 for action in self._history
             ],
@@ -196,8 +200,11 @@ class BatchLogic:
                 if not isinstance(raw_action, dict):
                     continue
                 old_action_index = raw_action.get("index")
+                group = raw_action.get("auto_group")
+                if group is not None and (not isinstance(group, str) or not re.fullmatch(r"[0-9a-f]{32}", group)):
+                    continue
                 signature = raw_action.get("destination_signature")
-                if old_action_index not in old_to_new or not isinstance(signature, list) or len(signature) != 3:
+                if (group is None and old_action_index not in old_to_new) or not isinstance(signature, list) or len(signature) != 3:
                     continue
                 try:
                     action_source = Path(str(raw_action["source"])).resolve()
@@ -206,11 +213,20 @@ class BatchLogic:
                     safe_destination = any(action_destination.is_relative_to(sort_root) for sort_root in sort_roots)
                 except (KeyError, OSError, RuntimeError, TypeError, ValueError):
                     continue
-                if action_source != self.images[old_to_new[old_action_index]] or not safe_destination:
+                if not safe_destination:
                     continue
+                if group is not None:
+                    if action_source not in self.images:
+                        continue
+                    new_index = self.images.index(action_source)
+                else:
+                    new_index = old_to_new[old_action_index]
+                    if action_source != self.images[new_index]:
+                        continue
                 restored_history.append(
                     {
-                        "index": old_to_new[old_action_index],
+                        "index": new_index,
+                        **({"auto_group": group} if group else {}),
                         "source": action_source,
                         "destination": action_destination,
                         "destination_signature": signature_tuple,
@@ -326,23 +342,76 @@ class BatchLogic:
         self.current_index += 1
         return True
 
+    def automatic_count(self) -> int:
+        return len(self.images)
+
+    def sort_automatic(self, mode: str, checkpoint=None, progress=None) -> int:
+        """Copy the entire loaded collection without consuming the manual queue.
+
+        Each successful copy is recorded before the next image. Partial runs
+        remain undoable. Checkpoints stop further work on persistence failure.
+        """
+        if mode not in AUTO_MODES:
+            raise ValueError(f"Unknown sorting mode: {mode}")
+        if not self.images:
+            return 0
+        target = self._target_root().resolve()
+        group = uuid4().hex
+        total = len(self.images)
+        for index, source in enumerate(self.images):
+            bucket = classify_image(source, mode)
+            directory = target / "SORT" / "Automatic" / mode / bucket
+            # Do not let a pre-existing directory symlink redirect copies.
+            current = target
+            for part in directory.relative_to(target).parts:
+                current = current / part
+                if current.is_symlink():
+                    raise OSError(f"Refusing symbolic-link destination: {current}")
+            destination = BatchFiles.copy_image(source, directory / source.name)
+            st = destination.stat()
+            self._history.append({
+                "index": index,
+                "source": source,
+                "destination": destination,
+                "destination_signature": (st.st_ino, st.st_size, st.st_mtime_ns),
+                "auto_group": group,
+            })
+            if checkpoint is not None:
+                checkpoint()
+            if progress is not None:
+                progress(index + 1, total)
+        return total
+
+    @staticmethod
+    def _verify_undo_copy(action):
+        destination = action["destination"]
+        try:
+            st = destination.lstat()
+        except FileNotFoundError:
+            return
+        signature = (st.st_ino, st.st_size, st.st_mtime_ns)
+        if not stat.S_ISREG(st.st_mode) or signature != action["destination_signature"]:
+            raise OSError(f"The sorted file has changed and cannot be safely removed: {destination}")
+
     def undo_last_sort(self) -> bool:
         if not self._history:
             return False
-        action = self._history.pop()
-        destination = action["destination"]
-        if destination.exists():
-            destination_stat = destination.stat()
-            current_signature = (
-                destination_stat.st_ino,
-                destination_stat.st_size,
-                destination_stat.st_mtime_ns,
-            )
-            if current_signature != action["destination_signature"]:
-                self._history.append(action)
-                raise OSError(f"The sorted file has changed and cannot be safely removed: {destination}")
-            destination.unlink()
-        self.current_index = max(0, min(int(action["index"]), len(self.images) - 1 if self.images else 0))
+        action = self._history[-1]
+        group = action.get("auto_group")
+        start = len(self._history) - 1
+        if group:
+            while start > 0 and self._history[start - 1].get("auto_group") == group:
+                start -= 1
+        # Validate all copies before deleting any in a grouped operation.
+        for item in self._history[start:]:
+            self._verify_undo_copy(item)
+        while len(self._history) > start:
+            item = self._history[-1]
+            self._verify_undo_copy(item)
+            item["destination"].unlink(missing_ok=True)
+            self._history.pop()
+        if not group:
+            self.current_index = max(0, min(int(action["index"]), len(self.images) - 1 if self.images else 0))
         return True
 
     def _target_root(self) -> Path:

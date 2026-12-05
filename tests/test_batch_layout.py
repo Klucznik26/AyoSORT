@@ -16,7 +16,7 @@ class BatchLayoutTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
-    def test_reserved_sort_controls_and_bottom_undo(self):
+    def test_automatic_sort_controls_and_bottom_undo(self):
         panel = BatchUI()
         try:
             layout = panel.layout()
@@ -34,6 +34,16 @@ class BatchLayoutTests(unittest.TestCase):
             self.assertFalse(panel.btn_sort.isEnabled())
             panel.btn_sort.click()
             self.assertEqual(emitted, [])
+            auto = []
+            panel.automatic_requested.connect(auto.append)
+            panel.set_automatic_enabled(True)
+            self.assertEqual(panel.sort_mode_selector.count(), 6)
+            panel.sort_mode_selector.setCurrentIndex(1)
+            panel.btn_sort.click()
+            self.assertEqual(auto, ["orientation"])
+            self.assertEqual(emitted, [])
+            panel.set_busy(True)
+            self.assertFalse(panel.btn_sort.isEnabled())
         finally:
             panel.close()
 
@@ -42,5 +52,8 @@ class BatchLayoutTests(unittest.TestCase):
         self.assertEqual(len(languages), 49)
         for _, code, _ in languages:
             with self.subTest(locale=code):
-                self.assertTrue(SettingsLogic.get_translations(code)["btn_sort"].strip())
+                strings = SettingsLogic.get_translations(code)
+                self.assertTrue(strings["btn_sort"].strip())
+                for mode in ("format", "orientation", "ratio", "size", "alpha", "animation"):
+                    self.assertTrue(strings["auto_" + mode].strip())
         self.assertEqual(SettingsLogic.tr("btn_sort", lang_code="pl"), "Sortuj")

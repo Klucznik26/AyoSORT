@@ -4,6 +4,7 @@ from PySide6.QtCore import QObject, QPoint, QRunnable, Qt, QThreadPool, QTimer, 
 from PySide6.QtGui import QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QVBoxLayout, QWidget
 
+from core.sort_automatic_logic import AUTO_MODES
 from core.sort_session_logic import SortSessionLogic
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
@@ -32,6 +33,33 @@ class SortTask(QRunnable):
             self.signals.finished.emit(False, str(exc))
             return
         self.signals.finished.emit(success, "")
+
+
+class AutomaticTaskSignals(QObject):
+    finished = Signal(int, str)
+    progress = Signal(int, int)
+
+
+class AutomaticTask(QRunnable):
+    def __init__(self, session_logic, mode):
+        super().__init__()
+        self.session_logic = session_logic
+        self.mode = mode
+        self.signals = AutomaticTaskSignals()
+        self.completed = 0
+
+    def _progress(self, done, total):
+        self.completed = done
+        self.signals.progress.emit(done, total)
+
+    @Slot()
+    def run(self):
+        try:
+            count = self.session_logic.sort_automatic(self.mode, self._progress)
+        except Exception as exc:  # noqa: BLE001 - worker boundary
+            self.signals.finished.emit(self.completed, str(exc))
+            return
+        self.signals.finished.emit(count, "")
 
 
 class MainUI(QMainWindow):
@@ -86,6 +114,7 @@ class MainUI(QMainWindow):
         self.workspace_ui.batch_ui.select_folder_requested.connect(self.select_folder_to_sort)
         self.workspace_ui.batch_ui.category_names_requested.connect(self.open_category_names_window)
         self.workspace_ui.batch_ui.sort_requested.connect(self.sort_current)
+        self.workspace_ui.batch_ui.automatic_requested.connect(self.sort_automatic)
         self.workspace_ui.batch_ui.undo_requested.connect(self.undo_last_sort)
         self.workspace_ui.preview_ui.selection_requested.connect(self._on_queue_selection)
         self.workspace_ui.preview_ui.sort_requested.connect(self._cycle_queue_sort)
@@ -254,6 +283,7 @@ class MainUI(QMainWindow):
             self.workspace_ui.preview_ui.clear_files(completed=True)
         sorting_available = state.has_images and destination_available
         self.workspace_ui.batch_ui.set_sort_enabled(sorting_available)
+        self.workspace_ui.batch_ui.set_automatic_enabled(self.session_logic.automatic_count() > 0 and destination_available and not self._sort_in_progress)
         self.workspace_ui.batch_ui.set_undo_enabled(state.can_undo)
         self.workspace_ui.file_drop_ui.set_compare_enabled(len(state.remaining_images) > 1)
         self._set_sort_shortcuts_enabled(sorting_available)
@@ -293,6 +323,44 @@ class MainUI(QMainWindow):
     def _set_undo_shortcuts_enabled(self, enabled: bool):
         for shortcut in self._undo_shortcuts:
             shortcut.setEnabled(enabled)
+
+    def sort_automatic(self, mode: str):
+        if self._sort_in_progress or mode not in AUTO_MODES:
+            return
+        total = self.session_logic.automatic_count()
+        destination, fixed, _, available = self.session_logic.destination_info()
+        if not total or not available:
+            self._warn_if_destination_unavailable(destination, fixed, available, force=True)
+            return
+        selected = self.workspace_ui.preview_ui.selected_path()
+        self._automatic_selection = selected
+        self._set_sort_busy(True)
+        task = AutomaticTask(self.session_logic, mode)
+        task.signals.progress.connect(self._on_automatic_progress)
+        task.signals.finished.connect(self._on_automatic_finished)
+        self._sort_task = task
+        self.statusBar().showMessage(f"0 / {total}")
+        QThreadPool.globalInstance().start(task)
+
+    @Slot(int, int)
+    def _on_automatic_progress(self, done, total):
+        self.statusBar().showMessage(f"{done} / {total}")
+
+    @Slot(int, str)
+    def _on_automatic_finished(self, count, error):
+        self._sort_task = None
+        self._set_sort_busy(False)
+        self._refresh_state(selected_path=self._automatic_selection)
+        self.statusBar().showMessage(f"{SettingsLogic.tr('btn_sort')}: {count}", 6000)
+        if error:
+            QMessageBox.critical(self, SettingsLogic.tr("error_title"),
+                                 SettingsLogic.tr("msg_error_copy").format(e=error))
+
+    def closeEvent(self, event):
+        if self._sort_in_progress:
+            event.ignore()
+            return
+        super().closeEvent(event)
 
     def sort_current(self, category_key: str):
         if self._sort_in_progress:

@@ -3,10 +3,11 @@
 from math import pi, sin
 from pathlib import Path
 
-from PySide6.QtCore import QEasingCurve, QRect, QRectF, QSize, Qt, QVariantAnimation, Signal
+from PySide6.QtCore import QEasingCurve, QRect, QRectF, QSignalBlocker, QSize, Qt, QVariantAnimation, Signal
 from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import QAbstractButton, QComboBox, QFrame, QHBoxLayout, QPushButton, QVBoxLayout
 
+from core.sort_automatic_logic import AUTO_MODES
 from core.sort_icon_crop_logic import crop_alpha_pixmap
 from core.sort_settings_logic import SettingsLogic
 
@@ -103,6 +104,7 @@ class BatchUI(QFrame):
     category_names_requested = Signal()
     sort_requested = Signal(str)
     undo_requested = Signal()
+    automatic_requested = Signal(str)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -140,11 +142,12 @@ class BatchUI(QFrame):
             sort_layout.addWidget(button)
         layout.addLayout(sort_layout)
 
-        # Reserved for the next sorting mode; no implicit classification action.
+        # Independent automatic classification, never triggered by selection alone.
         self.sort_mode_selector = QComboBox(self)
         self.sort_mode_selector.setObjectName("sortModeSelector")
         self.sort_mode_selector.setMinimumHeight(36)
-        self.sort_mode_selector.setPlaceholderText("—")
+        self.sort_mode_selector.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.sort_mode_selector.setMinimumContentsLength(8)
         self.sort_mode_selector.setEnabled(False)
         layout.addWidget(self.sort_mode_selector)
 
@@ -152,12 +155,23 @@ class BatchUI(QFrame):
         self.btn_sort.setObjectName("runButton")
         self.btn_sort.setMinimumHeight(44)
         self.btn_sort.setEnabled(False)
+        self.btn_sort.clicked.connect(self._request_automatic)
         layout.addWidget(self.btn_sort)
 
         layout.addStretch(1)
         layout.addWidget(self.btn_undo)
         self.retranslate_ui()
         self.set_sort_enabled(False)
+        self.set_automatic_enabled(False)
+
+    def _request_automatic(self):
+        mode = self.sort_mode_selector.currentData()
+        if self.btn_sort.isEnabled() and mode in AUTO_MODES:
+            self.automatic_requested.emit(mode)
+
+    def set_automatic_enabled(self, enabled: bool):
+        self.sort_mode_selector.setEnabled(enabled)
+        self.btn_sort.setEnabled(enabled)
 
     def _create_sort_button(self, icon_filename: str, code: str, accent_color: str) -> SortIconButton:
         icon_path = Path(__file__).resolve().parent.parent / "assets" / "icons" / icon_filename
@@ -172,6 +186,12 @@ class BatchUI(QFrame):
         self.btn_category_names.setText(SettingsLogic.tr("btn_category_names", "Kategorie\nsortowania"))
         self.btn_undo.setText(SettingsLogic.tr("btn_undo", "Undo"))
         self.btn_sort.setText(SettingsLogic.tr("btn_sort", "Sort"))
+        previous = self.sort_mode_selector.currentData()
+        with QSignalBlocker(self.sort_mode_selector):
+            self.sort_mode_selector.clear()
+            for mode in AUTO_MODES:
+                self.sort_mode_selector.addItem(SettingsLogic.tr("auto_" + mode), mode)
+            self.sort_mode_selector.setCurrentIndex(max(0, self.sort_mode_selector.findData(previous)))
         self.btn_good.setToolTip(category_names["good"])
         self.btn_mid.setToolTip(category_names["mid"])
         self.btn_bad.setToolTip(category_names["bad"])
@@ -191,4 +211,5 @@ class BatchUI(QFrame):
         self.btn_category_names.setEnabled(not busy)
         if busy:
             self.set_sort_enabled(False)
+            self.set_automatic_enabled(False)
             self.set_undo_enabled(False)

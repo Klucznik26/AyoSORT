@@ -1,149 +1,443 @@
 {
   "az": {
-    "btn_sort": "Çeşidlə"
+    "btn_sort": "Çeşidlə",
+    "auto_format": "Formata görə",
+    "auto_orientation": "İstiqamətə görə",
+    "auto_ratio": "Nisbətə görə",
+    "auto_size": "Fayl ölçüsünə görə",
+    "auto_alpha": "Şəffaflığa görə",
+    "auto_animation": "Animasiyaya görə"
   },
   "bg": {
-    "btn_sort": "Сортирай"
+    "btn_sort": "Сортирай",
+    "auto_format": "По формат",
+    "auto_orientation": "По ориентация",
+    "auto_ratio": "По пропорции",
+    "auto_size": "По размер на файла",
+    "auto_alpha": "По прозрачност",
+    "auto_animation": "По анимация"
   },
   "bs": {
-    "btn_sort": "Sortiraj"
+    "btn_sort": "Sortiraj",
+    "auto_format": "Po formatu",
+    "auto_orientation": "Po orijentaciji",
+    "auto_ratio": "Po omjeru",
+    "auto_size": "Po veličini datoteke",
+    "auto_alpha": "Po prozirnosti",
+    "auto_animation": "Po animaciji"
   },
   "ca": {
-    "btn_sort": "Ordena"
+    "btn_sort": "Ordena",
+    "auto_format": "Per format",
+    "auto_orientation": "Per orientació",
+    "auto_ratio": "Per proporció",
+    "auto_size": "Per mida del fitxer",
+    "auto_alpha": "Per transparència",
+    "auto_animation": "Per animació"
   },
   "cg": {
-    "btn_sort": "Sortiraj"
+    "btn_sort": "Sortiraj",
+    "auto_format": "Po formatu",
+    "auto_orientation": "Po orijentaciji",
+    "auto_ratio": "Po odnosu stranica",
+    "auto_size": "Po veličini datoteke",
+    "auto_alpha": "Po prozirnosti",
+    "auto_animation": "Po animaciji"
   },
   "co": {
-    "btn_sort": "Ordina"
+    "btn_sort": "Ordina",
+    "auto_format": "Per furmatu",
+    "auto_orientation": "Per orientazione",
+    "auto_ratio": "Per prupurzione",
+    "auto_size": "Per dimensione di u schedariu",
+    "auto_alpha": "Per trasparenza",
+    "auto_animation": "Per animazione"
   },
   "cs": {
-    "btn_sort": "Seřadit"
+    "btn_sort": "Seřadit",
+    "auto_format": "Podle formátu",
+    "auto_orientation": "Podle orientace",
+    "auto_ratio": "Podle poměru stran",
+    "auto_size": "Podle velikosti souboru",
+    "auto_alpha": "Podle průhlednosti",
+    "auto_animation": "Podle animace"
   },
   "da": {
-    "btn_sort": "Sortér"
+    "btn_sort": "Sortér",
+    "auto_format": "Efter format",
+    "auto_orientation": "Efter orientering",
+    "auto_ratio": "Efter billedformat",
+    "auto_size": "Efter filstørrelse",
+    "auto_alpha": "Efter gennemsigtighed",
+    "auto_animation": "Efter animation"
   },
   "de": {
-    "btn_sort": "Sortieren"
+    "btn_sort": "Sortieren",
+    "auto_format": "Nach Format",
+    "auto_orientation": "Nach Ausrichtung",
+    "auto_ratio": "Nach Seitenverhältnis",
+    "auto_size": "Nach Dateigröße",
+    "auto_alpha": "Nach Transparenz",
+    "auto_animation": "Nach Animation"
   },
   "el": {
-    "btn_sort": "Ταξινόμηση"
+    "btn_sort": "Ταξινόμηση",
+    "auto_format": "Κατά μορφή",
+    "auto_orientation": "Κατά προσανατολισμό",
+    "auto_ratio": "Κατά αναλογία διαστάσεων",
+    "auto_size": "Κατά μέγεθος αρχείου",
+    "auto_alpha": "Κατά διαφάνεια",
+    "auto_animation": "Κατά κίνηση"
   },
   "en": {
-    "btn_sort": "Sort"
+    "btn_sort": "Sort",
+    "auto_format": "By format",
+    "auto_orientation": "By orientation",
+    "auto_ratio": "By aspect ratio",
+    "auto_size": "By file size",
+    "auto_alpha": "By transparency",
+    "auto_animation": "By animation"
   },
   "es": {
-    "btn_sort": "Ordenar"
+    "btn_sort": "Ordenar",
+    "auto_format": "Por formato",
+    "auto_orientation": "Por orientación",
+    "auto_ratio": "Por relación de aspecto",
+    "auto_size": "Por tamaño de archivo",
+    "auto_alpha": "Por transparencia",
+    "auto_animation": "Por animación"
   },
   "et": {
-    "btn_sort": "Sordi"
+    "btn_sort": "Sordi",
+    "auto_format": "Vormingu järgi",
+    "auto_orientation": "Suuna järgi",
+    "auto_ratio": "Kuvasuhte järgi",
+    "auto_size": "Faili suuruse järgi",
+    "auto_alpha": "Läbipaistvuse järgi",
+    "auto_animation": "Animatsiooni järgi"
   },
   "eu": {
-    "btn_sort": "Ordenatu"
+    "btn_sort": "Ordenatu",
+    "auto_format": "Formatuaren arabera",
+    "auto_orientation": "Orientazioaren arabera",
+    "auto_ratio": "Aspektu-erlazioaren arabera",
+    "auto_size": "Fitxategi-tamainaren arabera",
+    "auto_alpha": "Gardentasunaren arabera",
+    "auto_animation": "Animazioaren arabera"
   },
   "fi": {
-    "btn_sort": "Lajittele"
+    "btn_sort": "Lajittele",
+    "auto_format": "Muodon mukaan",
+    "auto_orientation": "Suunnan mukaan",
+    "auto_ratio": "Kuvasuhteen mukaan",
+    "auto_size": "Tiedostokoon mukaan",
+    "auto_alpha": "Läpinäkyvyyden mukaan",
+    "auto_animation": "Animaation mukaan"
   },
   "fr": {
-    "btn_sort": "Trier"
+    "btn_sort": "Trier",
+    "auto_format": "Par format",
+    "auto_orientation": "Par orientation",
+    "auto_ratio": "Par rapport d’aspect",
+    "auto_size": "Par taille de fichier",
+    "auto_alpha": "Par transparence",
+    "auto_animation": "Par animation"
   },
   "ga": {
-    "btn_sort": "Sórtáil"
+    "btn_sort": "Sórtáil",
+    "auto_format": "De réir formáide",
+    "auto_orientation": "De réir treoshuímh",
+    "auto_ratio": "De réir cóimheasa",
+    "auto_size": "De réir mhéid comhaid",
+    "auto_alpha": "De réir trédhearcachta",
+    "auto_animation": "De réir beochana"
   },
   "gl": {
-    "btn_sort": "Ordenar"
+    "btn_sort": "Ordenar",
+    "auto_format": "Por formato",
+    "auto_orientation": "Por orientación",
+    "auto_ratio": "Por relación de aspecto",
+    "auto_size": "Por tamaño do ficheiro",
+    "auto_alpha": "Por transparencia",
+    "auto_animation": "Por animación"
   },
   "hi": {
-    "btn_sort": "क्रमबद्ध करें"
+    "btn_sort": "क्रमबद्ध करें",
+    "auto_format": "फ़ॉर्मेट के अनुसार",
+    "auto_orientation": "अभिविन्यास के अनुसार",
+    "auto_ratio": "पक्ष अनुपात के अनुसार",
+    "auto_size": "फ़ाइल आकार के अनुसार",
+    "auto_alpha": "पारदर्शिता के अनुसार",
+    "auto_animation": "एनीमेशन के अनुसार"
   },
   "hr": {
-    "btn_sort": "Razvrstaj"
+    "btn_sort": "Razvrstaj",
+    "auto_format": "Po formatu",
+    "auto_orientation": "Po orijentaciji",
+    "auto_ratio": "Po omjeru stranica",
+    "auto_size": "Po veličini datoteke",
+    "auto_alpha": "Po prozirnosti",
+    "auto_animation": "Po animaciji"
   },
   "hu": {
-    "btn_sort": "Rendezés"
+    "btn_sort": "Rendezés",
+    "auto_format": "Formátum szerint",
+    "auto_orientation": "Tájolás szerint",
+    "auto_ratio": "Képarány szerint",
+    "auto_size": "Fájlméret szerint",
+    "auto_alpha": "Átlátszóság szerint",
+    "auto_animation": "Animáció szerint"
   },
   "hy": {
-    "btn_sort": "Տեսակավորել"
+    "btn_sort": "Տեսակավորել",
+    "auto_format": "Ըստ ձևաչափի",
+    "auto_orientation": "Ըստ կողմնորոշման",
+    "auto_ratio": "Ըստ կողմերի հարաբերության",
+    "auto_size": "Ըստ ֆայլի չափի",
+    "auto_alpha": "Ըստ թափանցիկության",
+    "auto_animation": "Ըստ անիմացիայի"
   },
   "is": {
-    "btn_sort": "Raða"
+    "btn_sort": "Raða",
+    "auto_format": "Eftir sniði",
+    "auto_orientation": "Eftir stefnu",
+    "auto_ratio": "Eftir hlutföllum",
+    "auto_size": "Eftir skráarstærð",
+    "auto_alpha": "Eftir gagnsæi",
+    "auto_animation": "Eftir hreyfimynd"
   },
   "isv": {
-    "btn_sort": "Sortovati"
+    "btn_sort": "Sortovati",
+    "auto_format": "Po formatu",
+    "auto_orientation": "Po orientaciji",
+    "auto_ratio": "Po proporcijah",
+    "auto_size": "Po veličině fajla",
+    "auto_alpha": "Po prozračnosti",
+    "auto_animation": "Po animaciji"
   },
   "it": {
-    "btn_sort": "Ordina"
+    "btn_sort": "Ordina",
+    "auto_format": "Per formato",
+    "auto_orientation": "Per orientamento",
+    "auto_ratio": "Per proporzioni",
+    "auto_size": "Per dimensione del file",
+    "auto_alpha": "Per trasparenza",
+    "auto_animation": "Per animazione"
   },
   "ja": {
-    "btn_sort": "仕分け"
+    "btn_sort": "仕分け",
+    "auto_format": "形式別",
+    "auto_orientation": "向き別",
+    "auto_ratio": "アスペクト比別",
+    "auto_size": "ファイルサイズ別",
+    "auto_alpha": "透明度別",
+    "auto_animation": "アニメーション別"
   },
   "ka": {
-    "btn_sort": "დახარისხება"
+    "btn_sort": "დახარისხება",
+    "auto_format": "ფორმატის მიხედვით",
+    "auto_orientation": "ორიენტაციის მიხედვით",
+    "auto_ratio": "პროპორციების მიხედვით",
+    "auto_size": "ფაილის ზომის მიხედვით",
+    "auto_alpha": "გამჭვირვალობის მიხედვით",
+    "auto_animation": "ანიმაციის მიხედვით"
   },
   "kk": {
-    "btn_sort": "Сұрыптау"
+    "btn_sort": "Сұрыптау",
+    "auto_format": "Пішімі бойынша",
+    "auto_orientation": "Бағдары бойынша",
+    "auto_ratio": "Жақтар қатынасы бойынша",
+    "auto_size": "Файл өлшемі бойынша",
+    "auto_alpha": "Мөлдірлігі бойынша",
+    "auto_animation": "Анимация бойынша"
   },
   "lb": {
-    "btn_sort": "Sortéieren"
+    "btn_sort": "Sortéieren",
+    "auto_format": "Nom Format",
+    "auto_orientation": "No der Ausriichtung",
+    "auto_ratio": "Nom Säiteverhältnis",
+    "auto_size": "No der Dateigréisst",
+    "auto_alpha": "No der Transparenz",
+    "auto_animation": "No der Animatioun"
   },
   "lt": {
-    "btn_sort": "Rūšiuoti"
+    "btn_sort": "Rūšiuoti",
+    "auto_format": "Pagal formatą",
+    "auto_orientation": "Pagal orientaciją",
+    "auto_ratio": "Pagal kraštinių santykį",
+    "auto_size": "Pagal failo dydį",
+    "auto_alpha": "Pagal skaidrumą",
+    "auto_animation": "Pagal animaciją"
   },
   "lv": {
-    "btn_sort": "Kārtot"
+    "btn_sort": "Kārtot",
+    "auto_format": "Pēc formāta",
+    "auto_orientation": "Pēc orientācijas",
+    "auto_ratio": "Pēc malu attiecības",
+    "auto_size": "Pēc faila lieluma",
+    "auto_alpha": "Pēc caurspīdīguma",
+    "auto_animation": "Pēc animācijas"
   },
   "mk": {
-    "btn_sort": "Сортирај"
+    "btn_sort": "Сортирај",
+    "auto_format": "Според формат",
+    "auto_orientation": "Според ориентација",
+    "auto_ratio": "Според сооднос",
+    "auto_size": "Според големина на датотека",
+    "auto_alpha": "Според проѕирност",
+    "auto_animation": "Според анимација"
   },
   "mo": {
-    "btn_sort": "Sortează"
+    "btn_sort": "Sortează",
+    "auto_format": "După format",
+    "auto_orientation": "După orientare",
+    "auto_ratio": "După raportul de aspect",
+    "auto_size": "După dimensiunea fișierului",
+    "auto_alpha": "După transparență",
+    "auto_animation": "După animație"
   },
   "mt": {
-    "btn_sort": "Issortja"
+    "btn_sort": "Issortja",
+    "auto_format": "Skont il-format",
+    "auto_orientation": "Skont l-orjentazzjoni",
+    "auto_ratio": "Skont il-proporzjonijiet",
+    "auto_size": "Skont id-daqs tal-fajl",
+    "auto_alpha": "Skont it-trasparenza",
+    "auto_animation": "Skont l-animazzjoni"
   },
   "nl": {
-    "btn_sort": "Sorteren"
+    "btn_sort": "Sorteren",
+    "auto_format": "Op formaat",
+    "auto_orientation": "Op oriëntatie",
+    "auto_ratio": "Op beeldverhouding",
+    "auto_size": "Op bestandsgrootte",
+    "auto_alpha": "Op transparantie",
+    "auto_animation": "Op animatie"
   },
   "no": {
-    "btn_sort": "Sorter"
+    "btn_sort": "Sorter",
+    "auto_format": "Etter format",
+    "auto_orientation": "Etter orientering",
+    "auto_ratio": "Etter sideforhold",
+    "auto_size": "Etter filstørrelse",
+    "auto_alpha": "Etter gjennomsiktighet",
+    "auto_animation": "Etter animasjon"
   },
   "pl": {
-    "btn_sort": "Sortuj"
+    "btn_sort": "Sortuj",
+    "auto_format": "Według formatu",
+    "auto_orientation": "Według orientacji",
+    "auto_ratio": "Według proporcji",
+    "auto_size": "Według rozmiaru pliku",
+    "auto_alpha": "Według przezroczystości",
+    "auto_animation": "Według animacji"
   },
   "pt": {
-    "btn_sort": "Ordenar"
+    "btn_sort": "Ordenar",
+    "auto_format": "Por formato",
+    "auto_orientation": "Por orientação",
+    "auto_ratio": "Por proporção",
+    "auto_size": "Por tamanho do ficheiro",
+    "auto_alpha": "Por transparência",
+    "auto_animation": "Por animação"
   },
   "ro": {
-    "btn_sort": "Sortează"
+    "btn_sort": "Sortează",
+    "auto_format": "După format",
+    "auto_orientation": "După orientare",
+    "auto_ratio": "După raportul de aspect",
+    "auto_size": "După dimensiunea fișierului",
+    "auto_alpha": "După transparență",
+    "auto_animation": "După animație"
   },
   "sk": {
-    "btn_sort": "Zoradiť"
+    "btn_sort": "Zoradiť",
+    "auto_format": "Podľa formátu",
+    "auto_orientation": "Podľa orientácie",
+    "auto_ratio": "Podľa pomeru strán",
+    "auto_size": "Podľa veľkosti súboru",
+    "auto_alpha": "Podľa priehľadnosti",
+    "auto_animation": "Podľa animácie"
   },
   "sl": {
-    "btn_sort": "Razvrsti"
+    "btn_sort": "Razvrsti",
+    "auto_format": "Po formatu",
+    "auto_orientation": "Po usmerjenosti",
+    "auto_ratio": "Po razmerju stranic",
+    "auto_size": "Po velikosti datoteke",
+    "auto_alpha": "Po prosojnosti",
+    "auto_animation": "Po animaciji"
   },
   "sq": {
-    "btn_sort": "Rendit"
+    "btn_sort": "Rendit",
+    "auto_format": "Sipas formatit",
+    "auto_orientation": "Sipas orientimit",
+    "auto_ratio": "Sipas raportit të pamjes",
+    "auto_size": "Sipas madhësisë së skedarit",
+    "auto_alpha": "Sipas tejdukshmërisë",
+    "auto_animation": "Sipas animacionit"
   },
   "sr": {
-    "btn_sort": "Сортирај"
+    "btn_sort": "Сортирај",
+    "auto_format": "По формату",
+    "auto_orientation": "По оријентацији",
+    "auto_ratio": "По односу страница",
+    "auto_size": "По величини датотеке",
+    "auto_alpha": "По прозирности",
+    "auto_animation": "По анимацији"
   },
   "sv": {
-    "btn_sort": "Sortera"
+    "btn_sort": "Sortera",
+    "auto_format": "Efter format",
+    "auto_orientation": "Efter orientering",
+    "auto_ratio": "Efter bildförhållande",
+    "auto_size": "Efter filstorlek",
+    "auto_alpha": "Efter transparens",
+    "auto_animation": "Efter animering"
   },
   "sw": {
-    "btn_sort": "Panga"
+    "btn_sort": "Panga",
+    "auto_format": "Kwa umbizo",
+    "auto_orientation": "Kwa mwelekeo",
+    "auto_ratio": "Kwa uwiano wa picha",
+    "auto_size": "Kwa ukubwa wa faili",
+    "auto_alpha": "Kwa uwazi",
+    "auto_animation": "Kwa uhuishaji"
   },
   "tg": {
-    "btn_sort": "Мураттаб кардан"
+    "btn_sort": "Мураттаб кардан",
+    "auto_format": "Аз рӯи формат",
+    "auto_orientation": "Аз рӯи самт",
+    "auto_ratio": "Аз рӯи таносуб",
+    "auto_size": "Аз рӯи андозаи файл",
+    "auto_alpha": "Аз рӯи шаффофият",
+    "auto_animation": "Аз рӯи аниматсия"
   },
   "tr": {
-    "btn_sort": "Sırala"
+    "btn_sort": "Sırala",
+    "auto_format": "Biçime göre",
+    "auto_orientation": "Yönelime göre",
+    "auto_ratio": "En boy oranına göre",
+    "auto_size": "Dosya boyutuna göre",
+    "auto_alpha": "Saydamlığa göre",
+    "auto_animation": "Animasyona göre"
   },
   "uk": {
-    "btn_sort": "Сортувати"
+    "btn_sort": "Сортувати",
+    "auto_format": "За форматом",
+    "auto_orientation": "За орієнтацією",
+    "auto_ratio": "За пропорціями",
+    "auto_size": "За розміром файлу",
+    "auto_alpha": "За прозорістю",
+    "auto_animation": "За анімацією"
   },
   "uz": {
-    "btn_sort": "Saralash"
+    "btn_sort": "Saralash",
+    "auto_format": "Format bo‘yicha",
+    "auto_orientation": "Yo‘nalish bo‘yicha",
+    "auto_ratio": "Tomonlar nisbati bo‘yicha",
+    "auto_size": "Fayl hajmi bo‘yicha",
+    "auto_alpha": "Shaffoflik bo‘yicha",
+    "auto_animation": "Animatsiya bo‘yicha"
   }
 }

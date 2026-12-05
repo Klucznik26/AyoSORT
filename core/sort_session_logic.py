@@ -107,6 +107,17 @@ class SortSessionLogic:
         self.batch_logic.cycle_sort()
         self._persist()
 
+    def automatic_count(self) -> int:
+        return self.batch_logic.automatic_count()
+
+    def sort_automatic(self, mode: str, progress=None) -> int:
+        def checkpoint():
+            if not self._persist():
+                raise OSError(self.last_persistence_error or "Cannot save sorting session")
+        # Make sure the journal is writable before creating copies.
+        checkpoint()
+        return self.batch_logic.sort_automatic(mode, checkpoint, progress)
+
     def sort_current(self, category_key: str) -> bool:
         success = self.batch_logic.sort_current_image(category_key)
         if success:
@@ -114,10 +125,11 @@ class SortSessionLogic:
         return success
 
     def undo_last_sort(self) -> bool:
-        success = self.batch_logic.undo_last_sort()
-        if success:
+        try:
+            return self.batch_logic.undo_last_sort()
+        finally:
+            # Even a partially completed undo must update the journal.
             self._persist()
-        return success
 
     def move_to_front(self, relative_index: int) -> None:
         self.batch_logic.move_to_front(relative_index)
