@@ -81,6 +81,11 @@ class MainUI(QMainWindow):
         self._layout = QHBoxLayout(self._central)
         self._layout.setContentsMargins(0, 0, 0, 0)  # Workspace owns the shared 10px outer margin
         self._layout.setSpacing(10)
+        # Do not reserve an empty status strip below the workspace.
+        status = self.statusBar()
+        status.setSizeGripEnabled(False)
+        status.messageChanged.connect(lambda message: status.setVisible(bool(message)))
+        status.hide()
         self.key_map = {
             Qt.Key.Key_1: "good",
             Qt.Key.Key_2: "mid",
