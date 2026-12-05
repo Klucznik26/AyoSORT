@@ -74,8 +74,8 @@ class PreviewFanTests(unittest.TestCase):
                             expected = QColor(theme.get("bg_panel", ""))
                         if not expected.isValid():
                             expected = QApplication.palette().color(QPalette.ColorRole.Base)
-                        self.assertEqual(widget._quick.clearColor(), expected)
+                        self.assertEqual(widget._quick.quickWindow().color(), expected)
                         if code in ("creative", "dark", "arctic"):
-                            self.assertNotEqual(widget._quick.clearColor(), QColor("white"))
+                            self.assertNotEqual(widget._quick.quickWindow().color(), QColor("white"))
             finally:
                 widget.close()

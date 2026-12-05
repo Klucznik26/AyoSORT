@@ -38,8 +38,12 @@ may still include system-generated diagnostic text.
 ## Release gate status
 
 AI-assisted catalog repair and structural review, **not native-speaker
-certification**. Automated regression tests were added but have not yet been
-executed in the Fedora/Qt runtime. The mandatory release gate remains open:
+certification**. Fedora/Qt offscreen run at `46181bc`: 63 tests executed in 1.710 s.
+All localization regression tests and directory header/navigation tests passed.
+The overall suite reported seven subtest errors in a single older Qt Quick
+background test, caused by calling the nonexistent QQuickWidget.clearColor()
+getter. The test now uses QQuickWidget.quickWindow().color(); the corrected
+full suite must be rerun. No application behavior was changed by that fix. The mandatory release gate remains open:
 run the full tests, launch each locale, review wording/terminology and layout
 including long labels and Hindi glyph coverage. Review Qt-generated context
 menus, message box buttons and platform/OS diagnostic strings separately;
