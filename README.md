@@ -10,26 +10,34 @@ Part of the **Ayo Ecosystem**.
 
 ---
 
-## 📸 Interface preview (1.8.1 archive)
+## 📸 Interface preview (1.9.0)
 
-The screenshots below are retained from version 1.8.1 and do not show the
-current 1.9.0 interface. The updated gallery is pending.
+Screenshots of the current AyoSORT interface.
 
 ### Main Interface Themes
 
-| Dark Theme | Light Theme | Creative Theme |
-| :--------: | :---------: | :------------: |
-| <img src="screenshots/dark_theme.png" alt="AyoSORT 1.8.1 — Dark theme" width="330"> | <img src="screenshots/light_theme.png" alt="AyoSORT 1.8.1 — Light theme" width="330"> | <img src="screenshots/creative_theme.png" alt="AyoSORT 1.8.1 — Creative theme" width="330"> |
+| Dark | Light |
+| :---: | :---: |
+| <img src="screenshots/1.9.0/dark.webp" alt="AyoSORT 1.9.0 — Dark theme" width="480"> | <img src="screenshots/1.9.0/light.webp" alt="AyoSORT 1.9.0 — Light theme" width="480"> |
 
-| Relax Theme | Arctic Theme | System Theme |
-| :---------: | :----------: | :----------: |
-| <img src="screenshots/recreational_theme.png" alt="AyoSORT 1.8.1 — Relax theme" width="330"> | <img src="screenshots/arctic_theme.png" alt="AyoSORT 1.8.1 — Arctic theme" width="330"> | <img src="screenshots/system_theme.png" alt="AyoSORT 1.8.1 — System theme" width="330"> |
+| Creative | Relax |
+| :---: | :---: |
+| <img src="screenshots/1.9.0/creative.webp" alt="AyoSORT 1.9.0 — Creative theme" width="480"> | <img src="screenshots/1.9.0/relax.webp" alt="AyoSORT 1.9.0 — Relax theme" width="480"> |
+
+| Arctic | System |
+| :---: | :---: |
+| <img src="screenshots/1.9.0/arctic.webp" alt="AyoSORT 1.9.0 — Arctic theme" width="480"> | <img src="screenshots/1.9.0/system.webp" alt="AyoSORT 1.9.0 — System theme" width="480"> |
+
+### Additional Creative theme preview
+
+<img src="screenshots/1.9.0/creative-alternative.webp" alt="AyoSORT 1.9.0 — Creative theme, alternative preview" width="480">
 
 ### Theme and Language Selection
 
-| Theme selector | Language selector with built-in flags |
-| :------------: | :------------------------------------: |
-| <img src="screenshots/select_theme.png" alt="AyoSORT 1.8.1 theme selector" width="450"> | <img src="screenshots/language_selection.png" alt="AyoSORT 1.8.1 language selector with vector flags" width="450"> |
+| Theme selector | Language selector |
+| :---: | :---: |
+| <img src="screenshots/1.9.0/theme-selector.webp" alt="Seven themes" width="380"> | <img src="screenshots/1.9.0/language-selector.webp" alt="49 language choices" width="450"> |
+
 
 ---
 
