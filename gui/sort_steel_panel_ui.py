@@ -53,7 +53,20 @@ def create_steel_background(panel, clear_color: QColor):
         view.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         view.setResizeMode(QQuickWidget.ResizeMode.SizeRootObjectToView)
         view.setClearColor(clear_color)
-        view.setInitialProperties({"shaderUrl": QUrl.fromLocalFile(str(shader))})
+        # Exact defaults of the AyoUP material lab's heat-tinted steel (mode 6).
+        view.setInitialProperties({
+            "shaderUrl": QUrl.fromLocalFile(str(shader)),
+            "materialMode": 6.0,
+            "materialColor": QColor("#64717d"),
+            "grainStrength": 1.0,
+            "chaos": 0.65,
+            "curvature": 0.82,
+            "roughness": 0.36,
+            "anisotropy": 0.75,
+            "lightX": 0.40,
+            "lightY": 0.40,
+            "lightPower": 1.0,
+        })
         view.setSource(QUrl.fromLocalFile(str(directory / "HeatSteelPanel.qml")))
         if view.status() != QQuickWidget.Status.Ready or view.rootObject() is None:
             raise RuntimeError("; ".join(error.toString() for error in view.errors()))
