@@ -87,7 +87,8 @@ class MainUI(QMainWindow):
         self.workspace_ui.batch_ui.category_names_requested.connect(self.open_category_names_window)
         self.workspace_ui.batch_ui.sort_requested.connect(self.sort_current)
         self.workspace_ui.batch_ui.undo_requested.connect(self.undo_last_sort)
-        self.workspace_ui.preview_ui.file_list.itemDoubleClicked.connect(self._on_list_item_activated)
+        self.workspace_ui.preview_ui.selection_requested.connect(self._on_queue_selection)
+        self.workspace_ui.preview_ui.sort_requested.connect(self._cycle_queue_sort)
         self.workspace_ui.file_drop_ui.compare_requested.connect(self.compare_images)
         self._setup_sort_shortcuts()
         self._setup_undo_shortcuts()
@@ -234,15 +235,17 @@ class MainUI(QMainWindow):
                 self, SettingsLogic.tr("error_title"), SettingsLogic.tr("msg_error_access").format(e=exc)
             )
 
-    def _refresh_state(self, show_empty: bool = False):
+    def _refresh_state(self, show_empty: bool = False, *, selected_path=None, shuffle=False):
         if self.workspace_ui is None:
             return
         state = self.session_logic.state()
         destination, fixed_destination, categories, destination_available = self.session_logic.destination_info()
         self.workspace_ui.set_destination_info(destination, fixed_destination, categories, destination_available)
         if state.current_image_path:
-            self.workspace_ui.file_drop_ui.show_preview(state.current_image_path)
-            self.workspace_ui.preview_ui.update_files(state.remaining_images, state.random_samples)
+            paths = self.session_logic.remaining_paths()
+            current = paths.index(selected_path) if selected_path in paths else 0
+            self.workspace_ui.file_drop_ui.show_preview(paths[current])
+            self.workspace_ui.preview_ui.update_files(paths, current, self.session_logic.sort_mode, shuffle)
         elif show_empty:
             self.workspace_ui.file_drop_ui.reset_preview()
             self.workspace_ui.preview_ui.clear_files()
@@ -301,6 +304,12 @@ class MainUI(QMainWindow):
         if not destination_available:
             self._warn_if_destination_unavailable(destination, fixed_destination, destination_available, force=True)
             return
+        # The visible selection is the image that must be classified.
+        # Move it to the processing head only when committing a category.
+        paths = self.session_logic.remaining_paths()
+        selected = self.workspace_ui.preview_ui.selected_path()
+        if selected in paths and paths.index(selected) > 0:
+            self.session_logic.move_to_front(paths.index(selected))
         pixmap = self.workspace_ui.file_drop_ui.current_pixmap()
         geom = self.workspace_ui.file_drop_ui.preview_geometry(self)
         animation = {
@@ -342,6 +351,7 @@ class MainUI(QMainWindow):
             self.workspace_ui.batch_ui.set_busy(busy)
             self.workspace_ui.settings_ui.setEnabled(not busy)
             self.workspace_ui.preview_ui.file_list.setEnabled(not busy)
+            self.workspace_ui.preview_ui.image_fan.setEnabled(not busy)
         destination_available = self.session_logic.destination_info()[3]
         self._set_sort_shortcuts_enabled(False if busy else self.session_logic.state().has_images and destination_available)
         self._set_undo_shortcuts_enabled(False if busy else self.session_logic.state().can_undo)
@@ -363,21 +373,28 @@ class MainUI(QMainWindow):
             return
         self._refresh_state()
 
-    def _on_list_item_activated(self, item):
+    def _on_queue_selection(self, row):
         if self._sort_in_progress:
             return
-        row = self.workspace_ui.preview_ui.file_list.row(item)
-        if row > 0:
-            self.session_logic.move_to_front(row)
-            self._refresh_state()
+        path = self.session_logic.image_path_at(row)
+        if path:
+            self.workspace_ui.file_drop_ui.show_preview(path)
+            self.workspace_ui.file_drop_ui.set_compare_enabled(len(self.session_logic.remaining_paths()) > 1)
+
+    def _cycle_queue_sort(self):
+        if self._sort_in_progress or len(self.session_logic.remaining_paths()) < 2:
+            return
+        selected = self.workspace_ui.preview_ui.selected_path()
+        self.session_logic.cycle_sort()
+        self._refresh_state(selected_path=selected, shuffle=True)
 
     def compare_images(self):
         if self._sort_in_progress:
             return
-        current = self.session_logic.image_path_at(0)
-        selected_row = self.workspace_ui.preview_ui.file_list.currentRow()
-        relative_index = selected_row if selected_row > 0 else 1
-        comparison = self.session_logic.image_path_at(relative_index)
+        paths = self.session_logic.remaining_paths()
+        current = self.workspace_ui.preview_ui.selected_path() or self.session_logic.image_path_at(0)
+        relative_index = paths.index(current) if current in paths else 0
+        comparison = paths[(relative_index + 1) % len(paths)] if len(paths) > 1 else None
         if not current or not comparison:
             QMessageBox.information(
                 self,

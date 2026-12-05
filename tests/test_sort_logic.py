@@ -63,6 +63,34 @@ class BatchLogicTests(IsolatedSettingsTestCase):
         self.assertEqual(logic.get_destination_folder(), str(previous))
         self.assertTrue(logic.destination_initialized)
 
+    def test_queue_reordering_preserves_processed_prefix_and_undo(self):
+        self.configure()
+        source = self.root / "source"
+        source.mkdir()
+        for name, length in (("a.png", 9), ("b.png", 7), ("c.png", 2), ("d.png", 4)):
+            (source / name).write_bytes(b"x" * length)
+        logic = BatchLogic()
+        self.assertTrue(logic.load_images_from_folder(str(source)))
+        self.assertTrue(logic.sort_current_image("good"))
+        processed = logic.images[0]
+        logic.cycle_sort()
+        self.assertEqual(logic.sort_mode, ("size", False))
+        self.assertEqual(logic.images[0], processed)
+        self.assertEqual([Path(p).name for p in logic.remaining_paths()], ["c.png", "d.png", "b.png"])
+        logic.cycle_sort()
+        self.assertEqual([Path(p).name for p in logic.remaining_paths()], ["b.png", "d.png", "c.png"])
+        logic.move_to_front(2)
+        self.assertTrue(logic.sort_current_image("mid"))
+        self.assertTrue((source / "SORT" / "Średnie" / "c.png").exists())
+        restored = BatchLogic()
+        self.assertTrue(restored.restore_session(logic.session_snapshot()))
+        self.assertEqual(restored.sort_mode, ("size", True))
+        self.assertTrue(restored.undo_last_sort())
+        self.assertFalse((source / "SORT" / "Średnie" / "c.png").exists())
+        self.assertTrue(restored.undo_last_sort())
+        self.assertFalse((source / "SORT" / "Dobre" / "a.png").exists())
+        self.assertTrue((source / "c.png").exists())
+
     def test_default_categories_are_distinct(self):
         self.configure()
         logic = BatchLogic()

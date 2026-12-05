@@ -18,7 +18,13 @@ class BatchLogic:
         {".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tif", ".tiff", ".ico"}
     )
 
+    SORT_MODES = (
+        ('name', False), ('size', False), ('size', True), ('name', True),
+        ('modified', False), ('modified', True), ('resolution', False), ('resolution', True),
+    )
+
     def __init__(self):
+        self.sort_index = 0
         self.images = []
         self.current_index = 0
         self.source_folder = ""
@@ -64,6 +70,7 @@ class BatchLogic:
     def load_images_from_folder(self, folder: str) -> bool:
         source = Path(folder).resolve()
         self.source_folder = str(source)
+        self.sort_index = 0
         self.source_folders = [source]
         try:
             self.images = sorted(
@@ -90,6 +97,7 @@ class BatchLogic:
         self.set_image_paths([Path(folder) / name for name in file_list])
 
     def set_image_paths(self, paths: list[str | Path]) -> None:
+        self.sort_index = 0
         resolved = [Path(path).resolve() for path in paths]
         self.images = sorted(resolved, key=lambda path: self._natural_sort_key(path.name))
         self.source_folders = list(dict.fromkeys(path.parent for path in self.images))
@@ -107,6 +115,7 @@ class BatchLogic:
             "category_folder_names": dict(self._session_folder_names or self._folder_names()),
             "images": [str(path) for path in self.images],
             "current_index": self.current_index,
+            "sort_index": self.sort_index,
             "history": [
                 {
                     "index": int(action["index"]),
@@ -157,6 +166,8 @@ class BatchLogic:
         self.source_folder = str(source_folders[0])
         self.images = [path for _old, path in indexed_images]
         self.current_index = min(restored_index, len(self.images))
+        saved_sort = data.get('sort_index', 0)
+        self.sort_index = saved_sort if type(saved_sort) is int and 0 <= saved_sort < len(self.SORT_MODES) else 0
 
         raw_names = data.get("category_folder_names")
         restored_names = {}
@@ -236,6 +247,47 @@ class BatchLogic:
         if self.current_index < idx < len(self.images):
             item = self.images.pop(idx)
             self.images.insert(self.current_index, item)
+
+    def remaining_paths(self) -> list[str]:
+        return [str(path) for path in self.images[self.current_index:]]
+
+    @property
+    def sort_mode(self):
+        return self.SORT_MODES[self.sort_index]
+
+    def cycle_sort(self) -> None:
+        """Reorder only the unsorted suffix; history indices stay unchanged."""
+        if len(self.images) - self.current_index < 2:
+            return
+        self.sort_index = (self.sort_index + 1) % len(self.SORT_MODES)
+        mode, descending = self.sort_mode
+
+        def name_key(path):
+            return (path.name.casefold(), str(path).casefold(), str(path))
+
+        def metadata(path):
+            try:
+                if mode == "size":
+                    return path.stat().st_size
+                if mode == "modified":
+                    return path.stat().st_mtime_ns
+                if mode == "resolution":
+                    from PySide6.QtGui import QImageReader
+                    size = QImageReader(str(path)).size()
+                    return size.width() * size.height() if size.isValid() else None
+            except OSError:
+                return None
+            return None
+
+        paths = sorted(self.images[self.current_index:], key=name_key)
+        if mode == "name":
+            paths.sort(key=name_key, reverse=descending)
+        else:
+            values = [(path, metadata(path)) for path in paths]
+            known = [(path, value) for path, value in values if value is not None]
+            known.sort(key=lambda pair: pair[1], reverse=descending)
+            paths = [path for path, _ in known] + [path for path, value in values if value is None]
+        self.images[self.current_index:] = paths
 
     def random_samples(self, count: int = 5) -> list[str]:
         remaining = self.images[self.current_index :]

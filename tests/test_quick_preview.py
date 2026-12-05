@@ -25,11 +25,14 @@ class PreviewFanTests(unittest.TestCase):
             widget = PreviewFanWidget()
             try:
                 widget.set_images(["a", "b", "c", "d", "e", "f"])
-                self.assertEqual(widget.paths, ["a", "b", "c", "d", "e"])
-                self.assertFalse(widget.quick_active)
-                self.assertEqual(widget._fallback.paths, widget.paths)
+                self.assertEqual(widget.paths, ["a", "b", "c", "d", "e", "f"])
+                self.assertFalse(widget.uses_quick)
+                self.assertEqual(len(widget._entries()), 5)
+                widget.set_current(5)
+                self.assertEqual(widget._entries()[-1]["path"], "f")
+                self.assertTrue(widget._entries()[-1]["selected"])
                 widget.set_images([])
-                self.assertTrue(widget.isHidden())
+                self.assertEqual(widget._entries(), [])
             finally:
                 widget.close()
 
@@ -42,11 +45,14 @@ class PreviewFanTests(unittest.TestCase):
                 self.assertTrue(image.save(path))
             widget = PreviewFanWidget()
             try:
-                self.assertTrue(widget.quick_active)
+                self.assertTrue(widget.uses_quick)
                 widget.set_images(paths)
-                self.assertEqual(widget._root.property("count"), 2)
+                self.assertEqual(len(widget._entries()), 2)
+                widget.set_current(1)
+                self.assertTrue(widget._entries()[1]["selected"])
+                self.assertGreater(widget._root.property("requestSerial"), 0)
                 widget.set_images([])
-                self.assertEqual(widget._root.property("count"), 0)
+                self.assertEqual(len(widget._entries()), 0)
                 self.assertTrue(widget.isHidden())
             finally:
                 widget.close()

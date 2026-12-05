@@ -1,0 +1,296 @@
+{
+  "az": {
+    "name": "Ad",
+    "size": "Ölçü",
+    "modified": "Dəyişiklik tarixi",
+    "resolution": "Ayırdetmə qabiliyyəti"
+  },
+  "bg": {
+    "name": "Име",
+    "size": "Размер",
+    "modified": "Дата на промяна",
+    "resolution": "Разделителна способност"
+  },
+  "bs": {
+    "name": "Naziv",
+    "size": "Veličina",
+    "modified": "Datum izmjene",
+    "resolution": "Rezolucija"
+  },
+  "ca": {
+    "name": "Nom",
+    "size": "Mida",
+    "modified": "Data de modificació",
+    "resolution": "Resolució"
+  },
+  "cg": {
+    "name": "Naziv",
+    "size": "Veličina",
+    "modified": "Datum izmjene",
+    "resolution": "Rezolucija"
+  },
+  "co": {
+    "name": "Nome",
+    "size": "Dimensione",
+    "modified": "Data di mudificazione",
+    "resolution": "Risuluzione"
+  },
+  "cs": {
+    "name": "Název",
+    "size": "Velikost",
+    "modified": "Datum změny",
+    "resolution": "Rozlišení"
+  },
+  "da": {
+    "name": "Navn",
+    "size": "Størrelse",
+    "modified": "Ændringsdato",
+    "resolution": "Opløsning"
+  },
+  "de": {
+    "name": "Name",
+    "size": "Größe",
+    "modified": "Änderungsdatum",
+    "resolution": "Auflösung"
+  },
+  "el": {
+    "name": "Όνομα",
+    "size": "Μέγεθος",
+    "modified": "Ημερομηνία τροποποίησης",
+    "resolution": "Ανάλυση"
+  },
+  "en": {
+    "name": "Name",
+    "size": "Size",
+    "modified": "Date modified",
+    "resolution": "Resolution"
+  },
+  "es": {
+    "name": "Nombre",
+    "size": "Tamaño",
+    "modified": "Fecha de modificación",
+    "resolution": "Resolución"
+  },
+  "et": {
+    "name": "Nimi",
+    "size": "Suurus",
+    "modified": "Muutmiskuupäev",
+    "resolution": "Eraldusvõime"
+  },
+  "eu": {
+    "name": "Izena",
+    "size": "Tamaina",
+    "modified": "Aldaketa-data",
+    "resolution": "Bereizmena"
+  },
+  "fi": {
+    "name": "Nimi",
+    "size": "Koko",
+    "modified": "Muokkauspäivä",
+    "resolution": "Tarkkuus"
+  },
+  "fr": {
+    "name": "Nom",
+    "size": "Taille",
+    "modified": "Date de modification",
+    "resolution": "Résolution"
+  },
+  "ga": {
+    "name": "Ainm",
+    "size": "Méid",
+    "modified": "Dáta leasaithe",
+    "resolution": "Taifeach"
+  },
+  "gl": {
+    "name": "Nome",
+    "size": "Tamaño",
+    "modified": "Data de modificación",
+    "resolution": "Resolución"
+  },
+  "hi": {
+    "name": "नाम",
+    "size": "आकार",
+    "modified": "संशोधन दिनांक",
+    "resolution": "रिज़ॉल्यूशन"
+  },
+  "hr": {
+    "name": "Naziv",
+    "size": "Veličina",
+    "modified": "Datum izmjene",
+    "resolution": "Razlučivost"
+  },
+  "hu": {
+    "name": "Név",
+    "size": "Méret",
+    "modified": "Módosítás dátuma",
+    "resolution": "Felbontás"
+  },
+  "hy": {
+    "name": "Անուն",
+    "size": "Չափ",
+    "modified": "Փոփոխման ամսաթիվ",
+    "resolution": "Լուծաչափ"
+  },
+  "is": {
+    "name": "Heiti",
+    "size": "Stærð",
+    "modified": "Breytingardagur",
+    "resolution": "Upplausn"
+  },
+  "isv": {
+    "name": "Nazva",
+    "size": "Veličina",
+    "modified": "Data izměny",
+    "resolution": "Razlučenje"
+  },
+  "it": {
+    "name": "Nome",
+    "size": "Dimensione",
+    "modified": "Data di modifica",
+    "resolution": "Risoluzione"
+  },
+  "ja": {
+    "name": "名前",
+    "size": "サイズ",
+    "modified": "更新日時",
+    "resolution": "解像度"
+  },
+  "ka": {
+    "name": "სახელი",
+    "size": "ზომა",
+    "modified": "ცვლილების თარიღი",
+    "resolution": "გარჩევადობა"
+  },
+  "kk": {
+    "name": "Атауы",
+    "size": "Өлшемі",
+    "modified": "Өзгертілген күні",
+    "resolution": "Ажыратымдылық"
+  },
+  "lb": {
+    "name": "Numm",
+    "size": "Gréisst",
+    "modified": "Ännerungsdatum",
+    "resolution": "Opléisung"
+  },
+  "lt": {
+    "name": "Pavadinimas",
+    "size": "Dydis",
+    "modified": "Keitimo data",
+    "resolution": "Skiriamoji geba"
+  },
+  "lv": {
+    "name": "Nosaukums",
+    "size": "Izmērs",
+    "modified": "Izmaiņu datums",
+    "resolution": "Izšķirtspēja"
+  },
+  "mk": {
+    "name": "Име",
+    "size": "Големина",
+    "modified": "Датум на измена",
+    "resolution": "Резолуција"
+  },
+  "mo": {
+    "name": "Nume",
+    "size": "Dimensiune",
+    "modified": "Data modificării",
+    "resolution": "Rezoluție"
+  },
+  "mt": {
+    "name": "Isem",
+    "size": "Daqs",
+    "modified": "Data tal-modifika",
+    "resolution": "Riżoluzzjoni"
+  },
+  "nl": {
+    "name": "Naam",
+    "size": "Grootte",
+    "modified": "Wijzigingsdatum",
+    "resolution": "Resolutie"
+  },
+  "no": {
+    "name": "Navn",
+    "size": "Størrelse",
+    "modified": "Endringsdato",
+    "resolution": "Oppløsning"
+  },
+  "pl": {
+    "name": "Nazwa",
+    "size": "Rozmiar",
+    "modified": "Data modyfikacji",
+    "resolution": "Rozdzielczość"
+  },
+  "pt": {
+    "name": "Nome",
+    "size": "Tamanho",
+    "modified": "Data de modificação",
+    "resolution": "Resolução"
+  },
+  "ro": {
+    "name": "Nume",
+    "size": "Dimensiune",
+    "modified": "Data modificării",
+    "resolution": "Rezoluție"
+  },
+  "sk": {
+    "name": "Názov",
+    "size": "Veľkosť",
+    "modified": "Dátum zmeny",
+    "resolution": "Rozlíšenie"
+  },
+  "sl": {
+    "name": "Ime",
+    "size": "Velikost",
+    "modified": "Datum spremembe",
+    "resolution": "Ločljivost"
+  },
+  "sq": {
+    "name": "Emri",
+    "size": "Madhësia",
+    "modified": "Data e ndryshimit",
+    "resolution": "Rezolucioni"
+  },
+  "sr": {
+    "name": "Naziv",
+    "size": "Veličina",
+    "modified": "Datum izmene",
+    "resolution": "Rezolucija"
+  },
+  "sv": {
+    "name": "Namn",
+    "size": "Storlek",
+    "modified": "Ändringsdatum",
+    "resolution": "Upplösning"
+  },
+  "sw": {
+    "name": "Jina",
+    "size": "Ukubwa",
+    "modified": "Tarehe ya kubadilishwa",
+    "resolution": "Ubainifu"
+  },
+  "tg": {
+    "name": "Ном",
+    "size": "Андоза",
+    "modified": "Санаи тағйир",
+    "resolution": "Қобилияти тафриқа"
+  },
+  "tr": {
+    "name": "Ad",
+    "size": "Boyut",
+    "modified": "Değiştirme tarihi",
+    "resolution": "Çözünürlük"
+  },
+  "uk": {
+    "name": "Назва",
+    "size": "Розмір",
+    "modified": "Дата зміни",
+    "resolution": "Роздільна здатність"
+  },
+  "uz": {
+    "name": "Nom",
+    "size": "Hajm",
+    "modified": "O‘zgartirilgan sana",
+    "resolution": "Aniqlik"
+  }
+}

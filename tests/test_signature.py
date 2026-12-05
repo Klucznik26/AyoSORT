@@ -43,7 +43,7 @@ class SignatureTests(unittest.TestCase):
                 self.assertEqual(widget.top_glass.minimumHeight(), 155)
                 self.assertEqual(widget.top_glass.maximumHeight(), 205)
                 self.assertEqual(widget.bottom_glass.height(), 68)
-                widget.update_files(["one.png", "two.png"], [])
+                widget.update_files(["one.png", "two.png"])
                 self.assertEqual(widget.file_list.count(), 2)
                 self.assertIsNotNone(widget.image_fan)
             finally:

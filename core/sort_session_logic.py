@@ -96,6 +96,17 @@ class SortSessionLogic:
         self._persist()
         return True
 
+    def remaining_paths(self) -> list[str]:
+        return self.batch_logic.remaining_paths()
+
+    @property
+    def sort_mode(self):
+        return self.batch_logic.sort_mode
+
+    def cycle_sort(self) -> None:
+        self.batch_logic.cycle_sort()
+        self._persist()
+
     def sort_current(self, category_key: str) -> bool:
         success = self.batch_logic.sort_current_image(category_key)
         if success:
