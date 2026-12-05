@@ -1,10 +1,10 @@
 # Ayo Ecosystem — Release Checklist
 
-Standard v1.0 · 2026-12-05
+Standard v1.1 · 2026-12-05
 
 This checklist is the definition of release readiness for desktop applications in the Ayo Ecosystem (AyoUP, AyoCONVERT, AyoARCHI, AyoSORT, AyoMONITOR and AyoHUB). Use it for every new release, including maintenance releases. Keep a fresh, version-specific copy or release record; a checked item from an older release is not evidence for a new one.
 
-**Release rule:** All applicable pre-release checks must pass before publishing. The translation audit and AyoHUB integration readiness are mandatory and cannot be replaced by a superficial file-count check or a future TODO. Record the tested commit, platform, results, and remaining limitations. A failed or unverified requirement blocks release; any genuinely inapplicable item needs an explicit written reason and maintainer approval. Do not mark checks complete without evidence. Publication and website updates are verified after the pre-release gate.
+**Release rule:** All applicable pre-release checks must pass before publishing. The full translation audit, AyoHUB integration readiness and shared geometry compliance are mandatory release gates. They cannot be replaced by a superficial file-count check, visual resemblance or a future TODO. Record the tested commit, platform, results, and remaining limitations. A failed or unverified requirement blocks release; any genuinely inapplicable item needs an explicit written reason and maintainer approval. Do not mark checks complete without evidence. Publication and website updates are verified after the pre-release gate.
 
 ## 1. Code, architecture and integration
 
@@ -13,6 +13,25 @@ This checklist is the definition of release readiness for desktop applications i
 - [ ] **AyoHUB integration readiness (mandatory):** expose a documented, versioned module/API contract, with explicit inputs, outputs, errors, lifecycle, progress and cancellation where applicable. Modules must be importable without launching a standalone GUI or creating a second application instance. Test standalone and embedded/module use, cleanup and repeated initialization. AyoHUB itself must test hosting and lifecycle of modules. This does not claim that a future Hub protocol or actual integration is already implemented.
 
 ## 2. Shared interface
+
+- [ ] **Shared geometry and panel interchangeability (mandatory):** verify the following dimensions in Qt logical pixels for standalone windows and embedded AyoHUB modules. The host owns the outer margin, so embedded modules must not add another outer margin or reserve a permanent empty status strip. Use the same slot dimensions wherever the corresponding panel is present; document any intentionally absent slot rather than adding a dummy control.
+
+  | Element | Standard |
+  | --- | ---: |
+  | Standalone initial and minimum client size | 1050 × 700 |
+  | Narrow left sidebar | 60 wide |
+  | Control column | 200 wide |
+  | Right column | 270 wide |
+  | Top right panel | 155–205 high |
+  | Middle right panel | Expands to fill |
+  | Animated signature | 68 high |
+  | Outer margin | 10 on each side, once only |
+  | Inter-panel spacing | 10 |
+  | Central workspace | Expands to fill |
+
+  - [ ] Measure actual widget geometry after layout activation at 1050 × 700 and larger window sizes; check panel alignment, fixed slot widths and elastic regions, with all seven themes and representative long translations. Verify logical-pixel behavior at supported display scaling factors.
+  - [ ] Embed and replace applicable panels in a host test without creating another application instance or standalone window; confirm no duplicated outer margins, clipped controls, or unused permanent status-bar space. Show progress and status within the applicable panel or an equivalent non-reserving host mechanism.
+  - [ ] Record geometry measurements and test evidence for the tested commit. Matching declared window sizes alone is not sufficient.
 
 - [ ] **Qt Quick:** use Qt Quick/QML where it demonstrably benefits rendering or interaction; test graphics compatibility, software rendering and fallback where provided. Retain safe separation from core operations.
 - [ ] **Visual identity:** standardized sidebar, icons, hover effects and animated application signature consistent with the shared Ayo design.
@@ -50,6 +69,7 @@ This checklist is the definition of release readiness for desktop applications i
 | Automated and manual test results | |
 | Localization audit report (49 locales) | |
 | AyoHUB module/API documentation and test evidence | |
+| Shared geometry measurements / embedded-panel test evidence | |
 | AppImage SHA-256 / test environment | |
 | Approved non-applicable items / limitations | |
 | Maintainer approval / date | |
