@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
-from pathlib import Path
-
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QIcon, QPixmap
-from PySide6.QtWidgets import QFrame, QMessageBox, QPushButton, QVBoxLayout
+from PySide6.QtGui import QColor, QIcon, QPixmap
+from PySide6.QtWidgets import QApplication, QFrame, QMessageBox, QPushButton, QVBoxLayout
 
 from core.sort_icon_crop_logic import crop_alpha_pixmap
 from core.sort_settings_logic import SettingsLogic
+from gui.sort_silver_orbit_ui import install_silver_orbit
+from gui.sort_steel_panel_ui import create_steel_background
 
 
 class SettingsUI(QFrame):
@@ -20,6 +20,8 @@ class SettingsUI(QFrame):
         self.version = version
         self.setObjectName("narrowPanel")
         self.setFixedWidth(60)
+        self._steel_background = None
+        self._steel_attempted = False
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 20, 0, 20)
         layout.setSpacing(20)
@@ -39,11 +41,52 @@ class SettingsUI(QFrame):
         layout.addWidget(self.btn_close, 0, Qt.AlignmentFlag.AlignHCenter)
         self.retranslate_ui()
         QTimer.singleShot(0, self._load_icons)
+        install_silver_orbit(QApplication.instance())
+
+    def apply_theme(self, theme):
+        color = QColor(theme.get("bg_main", ""))
+        if not color.isValid():
+            color = self.palette().color(self.backgroundRole())
+        if not self._steel_attempted:
+            self._steel_attempted = True
+            view = create_steel_background(self, color)
+            if view is not None:
+                self._steel_background = view
+                view.setGeometry(self.rect())
+                view.lower()
+                for button in (self.btn_info, self.btn_language, self.btn_theme, self.btn_close):
+                    button.raise_()
+                view.sceneGraphError.connect(self._steel_failed)
+                view.rootObject().shaderFailedChanged.connect(self._check_steel)
+                view.show()
+                QTimer.singleShot(0, self._check_steel)
+        if self._steel_background is not None:
+            self._steel_background.setClearColor(color)
+
+    def _check_steel(self):
+        view = self._steel_background
+        if view is not None and view.rootObject() is not None:
+            if view.rootObject().property("shaderFailed"):
+                self._steel_failed(view.rootObject().property("shaderLog"))
+
+    def _steel_failed(self, *_details):
+        view = self._steel_background
+        if view is not None:
+            self._steel_background = None
+            view.hide()
+            view.deleteLater()
+            self.update()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self._steel_background is not None:
+            self._steel_background.setGeometry(self.rect())
 
     def _create_button(self, text: str = "") -> QPushButton:
         button = QPushButton(text)
         button.setObjectName("iconButton")
-        button.setFixedSize(55, 55)
+        button.setFixedSize(44, 44)
+        button.setProperty("sortSidebarOrbit", True)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         return button
 
@@ -54,22 +97,22 @@ class SettingsUI(QFrame):
         self._set_icon(self.btn_close, "exit.png")
 
     def _set_icon(self, button: QPushButton, filename: str):
-        path = Path(__file__).resolve().parent.parent / "assets" / "icons" / filename
+        path = SettingsLogic.base_dir() / "assets" / "icons" / filename
         if not path.exists():
             return
         pixmap = QPixmap(str(path))
         cropped = crop_alpha_pixmap(pixmap)
         if not cropped.isNull():
             button.setIcon(QIcon(cropped))
-            button.setIconSize(QSize(48, 48))
+            button.setIconSize(QSize(32, 32))
 
     def _set_logo_icon(self, button: QPushButton):
         path = Path(__file__).resolve().parent.parent / "assets" / "ASORT.png"
         if path.exists():
             pixmap = QPixmap(str(path))
             if not pixmap.isNull():
-                button.setIcon(QIcon(pixmap))
-                button.setIconSize(QSize(48, 48))
+                button.setIcon(QIcon(crop_alpha_pixmap(pixmap)))
+                button.setIconSize(QSize(39, 39))
                 return
         button.setText("ⓘ")
 

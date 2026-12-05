@@ -77,6 +77,7 @@ class MainUI(QMainWindow):
             self._startup_widget = None
         self.workspace_ui = SortWorkspaceUI(self.VERSION, self.handle_drop, self)
         self._layout.addWidget(self.workspace_ui)
+        self.workspace_ui.settings_ui.apply_theme(ThemeSelectorLogic.get_theme(self.current_theme_name))
         self.workspace_ui.settings_ui.close_requested.connect(self.close)
         self.workspace_ui.settings_ui.language_changed.connect(self._apply_language)
         self.workspace_ui.settings_ui.theme_changed.connect(self.apply_theme)
@@ -137,6 +138,8 @@ class MainUI(QMainWindow):
     def apply_theme(self, theme_name: str | None = None):
         self.current_theme_name = theme_name or SettingsLogic.get_theme()
         self.setStyleSheet(ThemeSelectorLogic.get_stylesheet(self.current_theme_name))
+        if self.workspace_ui is not None:
+            self.workspace_ui.settings_ui.apply_theme(ThemeSelectorLogic.get_theme(self.current_theme_name))
 
     def _apply_language(self, code: str):
         self.session_logic.refresh_categories()
