@@ -88,7 +88,6 @@ class SettingsUI(QFrame):
         from gui.sort_settings_language_ui import SettingsLanguageUI
 
         dialog = SettingsLanguageUI(self)
-        dialog.setStyleSheet(self.window().styleSheet())
         dialog.language_selected.connect(self._apply_language)
         dialog.exec()
 
