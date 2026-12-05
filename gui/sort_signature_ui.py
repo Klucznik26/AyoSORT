@@ -71,7 +71,7 @@ class SignatureUI(QWidget):
         if self._clock.elapsed() >= self.FLIGHT_MS * (1 + self.TAIL_LENGTH):
             self._frames.stop()
             self._clock.invalidate()
-            self._idle.start(randint(4000, 12000)  # noqa: S311 - decorative timing only)
+            self._idle.start(randint(4000, 12000))  # noqa: S311 - decorative timing only
         self.update()
 
     def _point(self, phase):
