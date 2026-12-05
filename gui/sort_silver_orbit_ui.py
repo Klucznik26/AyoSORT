@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 # Adapted from AyoMONITOR 1.9.0 shared interface controls.
-"""Silver orbit adapted from AyoUP, restricted to the AyoSORT sidebar.
+"""Shared AyoUP silver orbit for AyoSORT controls.
 
 One timer for the hovered control; the overlay never handles input.
 Distances are measured along the actual rounded or circular perimeter.
 """
 from PySide6.QtCore import QElapsedTimer, QEvent, QObject, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QCursor, QPainter, QPainterPath, QRadialGradient
-from PySide6.QtWidgets import QApplication, QPushButton, QToolButton, QWidget
+from PySide6.QtWidgets import QAbstractButton, QApplication, QPushButton, QToolButton, QWidget
 from shiboken6 import isValid
 
 
@@ -124,9 +124,10 @@ class SilverOrbitController(QObject):
 
     @staticmethod
     def _eligible(widget):
-        return isinstance(widget, QPushButton) and bool(
-            widget.property("sortSidebarOrbit") or widget.property("sortLanguageOrbit")
-            or widget.property("sortThemeOrbit"))
+        return isinstance(widget, (QPushButton, QToolButton)) or (
+            isinstance(widget, QAbstractButton)
+            and bool(widget.property("sortCircularOrbit"))
+        )
 
     def _stop(self):
         self._timer.stop()

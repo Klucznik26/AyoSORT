@@ -21,6 +21,9 @@ def main():
         app.setFont(font)
 
     from gui.sort_main_ui import MainUI
+    from gui.sort_silver_orbit_ui import install_silver_orbit
+
+    install_silver_orbit(app)
 
     window = MainUI()
     window.show()

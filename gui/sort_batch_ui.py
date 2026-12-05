@@ -3,7 +3,7 @@
 from math import pi, sin
 from pathlib import Path
 
-from PySide6.QtCore import QEasingCurve, QRect, QSize, Qt, QVariantAnimation, Signal
+from PySide6.QtCore import QEasingCurve, QRect, QRectF, QSize, Qt, QVariantAnimation, Signal
 from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import QAbstractButton, QFrame, QHBoxLayout, QPushButton, QVBoxLayout
 
@@ -30,6 +30,7 @@ class SortIconButton(QAbstractButton):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setFixedSize(56, 56)
+        self.setProperty("sortCircularOrbit", True)
 
     def _prepare_pixmap(self, pixmap: QPixmap) -> QPixmap:
         if pixmap.isNull():
@@ -57,6 +58,11 @@ class SortIconButton(QAbstractButton):
         self._spin.setStartValue(0.0)
         self._spin.setEndValue(1.0)
         self._spin.start()
+
+    def orbit_outline(self):
+        # Follow the circular category badge rather than its square hit area.
+        side = min(self.width(), self.height()) - 8.0
+        return QRectF((self.width() - side) / 2, (self.height() - side) / 2, side, side)
 
     def sizeHint(self) -> QSize:
         return QSize(56, 56)
