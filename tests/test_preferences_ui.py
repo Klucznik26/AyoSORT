@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication, QDialog
 
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
+from gui.sort_batch_ui import BatchUI
 from gui.sort_preferences_ui import SortPreferencesUI
 from gui.sort_settings_ui import SettingsUI
 
@@ -25,7 +26,12 @@ class PreferencesTests(unittest.TestCase):
             sidebar = SettingsUI("1.8.1")
             try:
                 sidebar.btn_theme.click()
-                preferences.assert_called_once_with(sidebar, theme_action=sidebar.show_theme_dialog)
+                preferences.assert_called_once()
+                args, kwargs = preferences.call_args
+                self.assertEqual(args, (sidebar,))
+                self.assertEqual(kwargs['theme_action'], sidebar.show_theme_dialog)
+                self.assertEqual(kwargs['destination_provider'], sidebar.destination_info)
+                self.assertTrue(callable(kwargs['destination_action']))
                 preferences.return_value.exec.assert_called_once()
                 selector.assert_not_called()
             finally:
@@ -68,3 +74,30 @@ class PreferencesTests(unittest.TestCase):
         finally:
             dialog.close()
             sidebar.close()
+
+    def test_destination_controls_live_only_in_preferences(self):
+        batch = BatchUI()
+        sidebar = SettingsUI("1.8.1")
+        sidebar.set_destination_info("/source/SORT", False, ["Dobre", "Średnie", "Słabe"], True)
+        parents = []
+
+        def choose(parent):
+            parents.append(parent)
+            sidebar.set_destination_info("/destination/SORT", True, ["Dobre", "Średnie", "Słabe"], True)
+
+        dialog = SortPreferencesUI(
+            sidebar, translate=lambda key: SettingsLogic.tr(key, lang_code="pl"),
+            destination_provider=sidebar.destination_info, destination_action=choose,
+        )
+        try:
+            self.assertFalse(hasattr(batch, "destination_panel"))
+            self.assertFalse(hasattr(batch, "btn_create_catalog"))
+            self.assertEqual(dialog.destination_path.text(), "/source/SORT")
+            dialog.btn_create_catalog.click()
+            self.assertEqual(parents, [dialog])
+            self.assertEqual(dialog.destination_path.text(), "/destination/SORT")
+            self.assertIn("Wybrane miejsce docelowe", dialog.destination_mode.text())
+        finally:
+            dialog.close()
+            sidebar.close()
+            batch.close()

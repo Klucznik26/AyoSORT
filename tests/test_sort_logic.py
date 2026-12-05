@@ -51,6 +51,18 @@ class IsolatedSettingsTestCase(unittest.TestCase):
 
 
 class BatchLogicTests(IsolatedSettingsTestCase):
+    def test_failed_destination_creation_preserves_existing_setting(self):
+        previous = self.root / "previous"
+        previous.mkdir()
+        self.configure(destination_folder=str(previous))
+        logic = BatchLogic()
+        blocked = self.root / "blocked"
+        blocked.write_text("not a directory", encoding="utf-8")
+        with self.assertRaises(OSError):
+            logic.initialize_sorting_structure(str(blocked))
+        self.assertEqual(logic.get_destination_folder(), str(previous))
+        self.assertTrue(logic.destination_initialized)
+
     def test_default_categories_are_distinct(self):
         self.configure()
         logic = BatchLogic()

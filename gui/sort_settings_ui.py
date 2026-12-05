@@ -14,10 +14,12 @@ class SettingsUI(QFrame):
     language_changed = Signal(str)
     theme_changed = Signal(str)
     close_requested = Signal()
+    destination_requested = Signal(object)
 
     def __init__(self, version: str, parent=None):
         super().__init__(parent)
         self.version = version
+        self._destination_info = (None, False, [], False)
         self.setObjectName("narrowPanel")
         self.setFixedWidth(60)
         self._steel_background = None
@@ -157,10 +159,20 @@ class SettingsUI(QFrame):
         dialog.language_selected.connect(self._apply_language)
         dialog.exec()
 
+    def set_destination_info(self, path, fixed, categories, available):
+        self._destination_info = (path, fixed, categories, available)
+
+    def destination_info(self):
+        return self._destination_info
+
     def show_preferences_dialog(self):
         from gui.sort_preferences_ui import SortPreferencesUI
 
-        dialog = SortPreferencesUI(self, theme_action=self.show_theme_dialog)
+        dialog = SortPreferencesUI(
+            self, theme_action=self.show_theme_dialog,
+            destination_provider=self.destination_info,
+            destination_action=self.destination_requested.emit,
+        )
         try:
             dialog.exec()
         finally:

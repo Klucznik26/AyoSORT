@@ -81,7 +81,7 @@ class MainUI(QMainWindow):
         self.workspace_ui.settings_ui.close_requested.connect(self.close)
         self.workspace_ui.settings_ui.language_changed.connect(self._apply_language)
         self.workspace_ui.settings_ui.theme_changed.connect(self.apply_theme)
-        self.workspace_ui.batch_ui.create_catalog_requested.connect(self.create_sorting_catalog)
+        self.workspace_ui.settings_ui.destination_requested.connect(self.create_sorting_catalog)
         self.workspace_ui.batch_ui.select_folder_requested.connect(self.select_folder_to_sort)
         self.workspace_ui.batch_ui.category_names_requested.connect(self.open_category_names_window)
         self.workspace_ui.batch_ui.sort_requested.connect(self.sort_current)
@@ -188,10 +188,10 @@ class MainUI(QMainWindow):
             QMessageBox.information(self, SettingsLogic.tr("info_title"), SettingsLogic.tr("msg_no_images"))
         self._warn_if_session_not_saved()
 
-    def create_sorting_catalog(self):
+    def create_sorting_catalog(self, parent=None):
         if self._sort_in_progress:
             return
-        dialog = self._directory_dialog("dialog_create_title", "dialog_create_accept")
+        dialog = self._directory_dialog("dialog_create_title", "dialog_create_accept", parent=parent)
         if dialog.exec() and dialog.selectedFiles():
             path = dialog.selectedFiles()[0]
             try:
@@ -210,8 +210,8 @@ class MainUI(QMainWindow):
         if dialog.exec() and dialog.selectedFiles():
             self._load_images(folder_path=dialog.selectedFiles()[0])
 
-    def _directory_dialog(self, title_key: str, accept_key: str):
-        dialog = QFileDialog(self, SettingsLogic.tr(title_key))
+    def _directory_dialog(self, title_key: str, accept_key: str, parent=None):
+        dialog = QFileDialog(parent or self, SettingsLogic.tr(title_key))
         dialog.setFileMode(QFileDialog.FileMode.Directory)
         dialog.setOption(QFileDialog.Option.ShowDirsOnly, True)
         dialog.setOption(QFileDialog.Option.DontUseNativeDialog, True)

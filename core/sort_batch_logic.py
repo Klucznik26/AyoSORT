@@ -56,11 +56,10 @@ class BatchLogic:
         target = folder or self.get_destination_folder()
         if not target:
             raise ValueError("Destination folder not set")
-        self.set_destination_folder(target)
-        self.destination_initialized = True
         names = self._session_folder_names or self._folder_names()
         subdirs = [names[key] for key in self.category_order]
         BatchFiles.create_directories(Path(target) / "SORT", subdirs)
+        self.set_destination_folder(target)
 
     def load_images_from_folder(self, folder: str) -> bool:
         source = Path(folder).resolve()

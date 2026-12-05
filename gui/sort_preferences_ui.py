@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 """Independent settings dialog following AyoUP's settings-to-theme flow."""
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QPalette
-from PySide6.QtWidgets import QDialog, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
+from pathlib import Path
+
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices, QPalette
+from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
@@ -11,11 +13,18 @@ from gui.sort_dialog_title_ui import FileDialogTitleBar, _color
 
 
 class SortPreferencesUI(QDialog):
-    def __init__(self, parent=None, *, theme_action=None, translate=None, theme_provider=None):
+    def __init__(self, parent=None, *, theme_action=None, translate=None, theme_provider=None,
+                 destination_provider=None, destination_action=None):
         super().__init__(parent)
         self._tr = translate or SettingsLogic.tr
         self._theme_provider = theme_provider or ThemeSelectorLogic.get_theme
         self._theme_action = theme_action
+        self._destination_provider = destination_provider
+        self._destination_action = destination_action
+        self._destination = None
+        self._destination_fixed = False
+        self._destination_available = False
+        self._categories = []
         self.setModal(True)
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint)
         self.setWindowTitle(self._tr("settings_title"))
@@ -36,7 +45,37 @@ class SortPreferencesUI(QDialog):
         self.theme_button.setEnabled(theme_action is not None)
         layout.addWidget(self.theme_button)
 
-        # Reserved space for future SORT-specific preferences; no dummy controls.
+        self.destination_panel = QFrame(self)
+        self.destination_panel.setObjectName("destinationBanner")
+        destination_layout = QVBoxLayout(self.destination_panel)
+        destination_layout.setContentsMargins(9, 8, 9, 8)
+        destination_layout.setSpacing(3)
+        self.destination_title = QLabel()
+        self.destination_title.setObjectName("destinationTitle")
+        self.destination_title.setWordWrap(True)
+        self.destination_path = QLabel()
+        self.destination_path.setObjectName("destinationPath")
+        self.destination_path.setWordWrap(True)
+        self.destination_path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.destination_mode = QLabel()
+        self.destination_mode.setProperty("secondary", True)
+        self.destination_mode.setWordWrap(True)
+        self.btn_open_destination = QPushButton()
+        self.btn_open_destination.clicked.connect(self._open_destination)
+        destination_layout.addWidget(self.destination_title)
+        destination_layout.addWidget(self.destination_path)
+        destination_layout.addWidget(self.destination_mode)
+        destination_layout.addWidget(self.btn_open_destination)
+        layout.addWidget(self.destination_panel)
+
+        self.btn_create_catalog = QPushButton()
+        self.btn_create_catalog.setObjectName("runButton")
+        self.btn_create_catalog.setText(self._tr("btn_create_catalog").replace("\n", " ") + "…")
+        self.btn_create_catalog.setEnabled(destination_action is not None)
+        self.btn_create_catalog.clicked.connect(self._choose_destination)
+        layout.addWidget(self.btn_create_catalog)
+        self._refresh_destination()
+
         layout.addStretch(1)
         buttons = QHBoxLayout()
         buttons.addStretch(1)
@@ -45,6 +84,50 @@ class SortPreferencesUI(QDialog):
         buttons.addWidget(self.close_button)
         layout.addLayout(buttons)
         self._refresh_theme()
+
+    def _choose_destination(self):
+        if self._destination_action is not None:
+            self._destination_action(self)
+            self._refresh_destination()
+
+    def _refresh_destination(self):
+        if self._destination_provider is not None:
+            self.set_destination_info(*self._destination_provider())
+        self.retranslate_destination()
+
+    def retranslate_destination(self):
+        self.destination_title.setText(self._tr("destination_title"))
+        self.btn_open_destination.setText(self._tr("destination_open"))
+        self._render_destination()
+
+    def set_destination_info(self, path: str | None, fixed: bool, categories: list[str], available: bool):
+        self._destination = path
+        self._destination_fixed = fixed
+        self._destination_available = available
+        self._categories = categories
+        self._render_destination()
+
+    def _render_destination(self):
+        if self._destination:
+            self.destination_path.setText(self._destination)
+            self.destination_path.setToolTip(self._destination)
+            if self._destination_fixed and not self._destination_available:
+                mode = self._tr("msg_error_access").format(e=self._destination)
+            else:
+                mode_key = "destination_fixed" if self._destination_fixed else "destination_source"
+                mode = self._tr(mode_key)
+            categories = " • ".join(self._categories)
+            self.destination_mode.setText(f"{mode}\n{categories}" if categories else mode)
+            self.btn_open_destination.setEnabled(self._destination_available and Path(self._destination).is_dir())
+        else:
+            self.destination_path.setText(self._tr("destination_pending"))
+            self.destination_path.setToolTip("")
+            self.destination_mode.setText(self._tr("destination_pending_hint"))
+            self.btn_open_destination.setEnabled(False)
+
+    def _open_destination(self):
+        if self._destination and Path(self._destination).is_dir():
+            QDesktopServices.openUrl(QUrl.fromLocalFile(self._destination))
 
     def _choose_theme(self):
         if self._theme_action is not None:
