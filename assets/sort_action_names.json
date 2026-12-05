@@ -1,0 +1,149 @@
+{
+  "az": {
+    "btn_sort": "Çeşidlə"
+  },
+  "bg": {
+    "btn_sort": "Сортирай"
+  },
+  "bs": {
+    "btn_sort": "Sortiraj"
+  },
+  "ca": {
+    "btn_sort": "Ordena"
+  },
+  "cg": {
+    "btn_sort": "Sortiraj"
+  },
+  "co": {
+    "btn_sort": "Ordina"
+  },
+  "cs": {
+    "btn_sort": "Seřadit"
+  },
+  "da": {
+    "btn_sort": "Sortér"
+  },
+  "de": {
+    "btn_sort": "Sortieren"
+  },
+  "el": {
+    "btn_sort": "Ταξινόμηση"
+  },
+  "en": {
+    "btn_sort": "Sort"
+  },
+  "es": {
+    "btn_sort": "Ordenar"
+  },
+  "et": {
+    "btn_sort": "Sordi"
+  },
+  "eu": {
+    "btn_sort": "Ordenatu"
+  },
+  "fi": {
+    "btn_sort": "Lajittele"
+  },
+  "fr": {
+    "btn_sort": "Trier"
+  },
+  "ga": {
+    "btn_sort": "Sórtáil"
+  },
+  "gl": {
+    "btn_sort": "Ordenar"
+  },
+  "hi": {
+    "btn_sort": "क्रमबद्ध करें"
+  },
+  "hr": {
+    "btn_sort": "Razvrstaj"
+  },
+  "hu": {
+    "btn_sort": "Rendezés"
+  },
+  "hy": {
+    "btn_sort": "Տեսակավորել"
+  },
+  "is": {
+    "btn_sort": "Raða"
+  },
+  "isv": {
+    "btn_sort": "Sortovati"
+  },
+  "it": {
+    "btn_sort": "Ordina"
+  },
+  "ja": {
+    "btn_sort": "仕分け"
+  },
+  "ka": {
+    "btn_sort": "დახარისხება"
+  },
+  "kk": {
+    "btn_sort": "Сұрыптау"
+  },
+  "lb": {
+    "btn_sort": "Sortéieren"
+  },
+  "lt": {
+    "btn_sort": "Rūšiuoti"
+  },
+  "lv": {
+    "btn_sort": "Kārtot"
+  },
+  "mk": {
+    "btn_sort": "Сортирај"
+  },
+  "mo": {
+    "btn_sort": "Sortează"
+  },
+  "mt": {
+    "btn_sort": "Issortja"
+  },
+  "nl": {
+    "btn_sort": "Sorteren"
+  },
+  "no": {
+    "btn_sort": "Sorter"
+  },
+  "pl": {
+    "btn_sort": "Sortuj"
+  },
+  "pt": {
+    "btn_sort": "Ordenar"
+  },
+  "ro": {
+    "btn_sort": "Sortează"
+  },
+  "sk": {
+    "btn_sort": "Zoradiť"
+  },
+  "sl": {
+    "btn_sort": "Razvrsti"
+  },
+  "sq": {
+    "btn_sort": "Rendit"
+  },
+  "sr": {
+    "btn_sort": "Сортирај"
+  },
+  "sv": {
+    "btn_sort": "Sortera"
+  },
+  "sw": {
+    "btn_sort": "Panga"
+  },
+  "tg": {
+    "btn_sort": "Мураттаб кардан"
+  },
+  "tr": {
+    "btn_sort": "Sırala"
+  },
+  "uk": {
+    "btn_sort": "Сортувати"
+  },
+  "uz": {
+    "btn_sort": "Saralash"
+  }
+}

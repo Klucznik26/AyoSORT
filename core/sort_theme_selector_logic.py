@@ -71,6 +71,9 @@ class ThemeSelectorLogic:
         QToolButton:pressed {{ background-color: {t['selection_bg']}; color: {t['selection_text']}; }}
         QComboBox, QLineEdit {{ background-color: {t['field_bg']}; color: {t['text']}; border: 1px solid {t['border']}; border-radius: 8px; padding: 4px 6px; }}
         QComboBox::drop-down {{ border: none; }}
+        QComboBox#sortModeSelector {{ background: {t['field_alt_bg']}; border: 1px solid {t['border']}; border-radius: 8px; padding: 6px 24px 6px 9px; }}
+        QComboBox#sortModeSelector::drop-down {{ width: 23px; border: none; }}
+        QComboBox#sortModeSelector:disabled {{ color: {t['text_muted']}; }}
         QComboBox#openSourceSelector {{
             background-color: {t['field_alt_bg']}; color: {t['text']};
             border: 1px solid {t['border']}; border-radius: 8px;

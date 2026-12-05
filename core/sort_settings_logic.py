@@ -265,12 +265,13 @@ class SettingsLogic:
         try:
             translations = json.loads(json_file.read_text(encoding="utf-8"))
             if isinstance(translations, dict):
-                theme_path = SettingsLogic.base_dir() / "assets" / "ayo_theme_names.json"
-                try:
-                    names = json.loads(theme_path.read_text(encoding="utf-8"))
-                    translations.update(names.get(json_file.stem.removeprefix("sort_"), {}))
-                except (OSError, ValueError, UnicodeError) as exc:
-                    LOGGER.warning("Cannot read shared theme names: %s", exc)
+                for catalog in ("ayo_theme_names.json", "sort_action_names.json"):
+                    catalog_path = SettingsLogic.base_dir() / "assets" / catalog
+                    try:
+                        names = json.loads(catalog_path.read_text(encoding="utf-8"))
+                        translations.update(names.get(json_file.stem.removeprefix("sort_"), {}))
+                    except (OSError, ValueError, UnicodeError) as exc:
+                        LOGGER.warning("Cannot read shared translations %s: %s", catalog, exc)
             _TRANSLATION_CACHE[code] = translations if isinstance(translations, dict) else {}
         except (OSError, json.JSONDecodeError, UnicodeError) as exc:
             LOGGER.warning("Cannot read AyoSORT translations from %s: %s", json_file, exc)

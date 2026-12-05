@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QEasingCurve, QRect, QRectF, QSize, Qt, QVariantAnimation, Signal
 from PySide6.QtGui import QColor, QPainter, QPixmap
-from PySide6.QtWidgets import QAbstractButton, QFrame, QHBoxLayout, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QAbstractButton, QComboBox, QFrame, QHBoxLayout, QPushButton, QVBoxLayout
 
 from core.sort_icon_crop_logic import crop_alpha_pixmap
 from core.sort_settings_logic import SettingsLogic
@@ -139,8 +139,23 @@ class BatchUI(QFrame):
         for button in (self.btn_good, self.btn_mid, self.btn_bad):
             sort_layout.addWidget(button)
         layout.addLayout(sort_layout)
+
+        # Reserved for the next sorting mode; no implicit classification action.
+        self.sort_mode_selector = QComboBox(self)
+        self.sort_mode_selector.setObjectName("sortModeSelector")
+        self.sort_mode_selector.setMinimumHeight(36)
+        self.sort_mode_selector.setPlaceholderText("—")
+        self.sort_mode_selector.setEnabled(False)
+        layout.addWidget(self.sort_mode_selector)
+
+        self.btn_sort = QPushButton(self)
+        self.btn_sort.setObjectName("runButton")
+        self.btn_sort.setMinimumHeight(44)
+        self.btn_sort.setEnabled(False)
+        layout.addWidget(self.btn_sort)
+
+        layout.addStretch(1)
         layout.addWidget(self.btn_undo)
-        layout.addStretch()
         self.retranslate_ui()
         self.set_sort_enabled(False)
 
@@ -156,6 +171,7 @@ class BatchUI(QFrame):
         self.btn_select_folder.setText(SettingsLogic.tr("btn_select_folder"))
         self.btn_category_names.setText(SettingsLogic.tr("btn_category_names", "Kategorie\nsortowania"))
         self.btn_undo.setText(SettingsLogic.tr("btn_undo", "Undo"))
+        self.btn_sort.setText(SettingsLogic.tr("btn_sort", "Sort"))
         self.btn_good.setToolTip(category_names["good"])
         self.btn_mid.setToolTip(category_names["mid"])
         self.btn_bad.setToolTip(category_names["bad"])
