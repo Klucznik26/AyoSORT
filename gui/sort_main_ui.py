@@ -2,11 +2,12 @@
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 from PySide6.QtCore import QObject, QPoint, QRunnable, Qt, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtGui import QKeyEvent, QKeySequence, QShortcut
-from PySide6.QtWidgets import QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QVBoxLayout, QWidget
 
 from core.sort_session_logic import SortSessionLogic
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
+from gui.sort_file_dialog_ui import create_directory_dialog
 from gui.sort_image_viewer_ui import CompareImagesDialog
 from gui.sort_preview_widgets import PreviewOverlayWidget
 from gui.sort_workspace_ui import SortWorkspaceUI
@@ -211,17 +212,9 @@ class MainUI(QMainWindow):
             self._load_images(folder_path=dialog.selectedFiles()[0])
 
     def _directory_dialog(self, title_key: str, accept_key: str, parent=None):
-        dialog = QFileDialog(parent or self, SettingsLogic.tr(title_key))
-        dialog.setFileMode(QFileDialog.FileMode.Directory)
-        dialog.setOption(QFileDialog.Option.ShowDirsOnly, True)
-        dialog.setOption(QFileDialog.Option.DontUseNativeDialog, True)
-        dialog.setLabelText(QFileDialog.DialogLabel.Accept, SettingsLogic.tr(accept_key))
-        dialog.setLabelText(QFileDialog.DialogLabel.Reject, SettingsLogic.tr("btn_cancel"))
-        dialog.setLabelText(QFileDialog.DialogLabel.LookIn, SettingsLogic.tr("dialog_look_in"))
-        dialog.setLabelText(QFileDialog.DialogLabel.FileName, SettingsLogic.tr("dialog_file_name"))
-        dialog.setLabelText(QFileDialog.DialogLabel.FileType, SettingsLogic.tr("dialog_file_type"))
-        dialog.setStyleSheet(self.styleSheet())
-        return dialog
+        return create_directory_dialog(
+            parent or self, title_key, accept_key, theme_name=self.current_theme_name,
+        )
 
     def _load_images(self, folder_path: str):
         try:
