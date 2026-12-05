@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
-from pathlib import Path
-
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QPixmap
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QLabel, QListWidget, QSizePolicy, QVBoxLayout
 
 from core.sort_settings_logic import SettingsLogic
 from gui.sort_quick_preview_ui import PreviewFanWidget
+from gui.sort_signature_ui import SignatureUI
 
 
 class PreviewUI(QFrame):
@@ -19,9 +17,12 @@ class PreviewUI(QFrame):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 10, 10, 10)
         layout.setSpacing(10)
-        self.top_glass = self._create_glass(layout, 1)
-        self.mid_glass = self._create_glass(layout, 2)
-        self.bottom_glass = self._create_glass(layout, 1)
+        self.top_glass = self._create_glass(layout, 0)
+        self.top_glass.setMinimumHeight(155)
+        self.top_glass.setMaximumHeight(205)
+        self.mid_glass = self._create_glass(layout, 1)
+        self.bottom_glass = SignatureUI(self)
+        layout.addWidget(self.bottom_glass, 0)
         self.image_fan = PreviewFanWidget()
         self.image_fan.hide()
         fan_policy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
@@ -36,11 +37,6 @@ class PreviewUI(QFrame):
         self.file_list = QListWidget()
         self.file_list.setObjectName("fileList")
         self.mid_glass.layout().addWidget(self.file_list)
-        self.mini_logo = QLabel()
-        self.mini_logo.setObjectName("cornerLogo")
-        self.mini_logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.bottom_glass.layout().addWidget(self.mini_logo, 0, Qt.AlignmentFlag.AlignCenter)
-        QTimer.singleShot(0, self._load_logo)
 
     def _create_glass(self, parent_layout, stretch):
         frame = QFrame()
@@ -52,19 +48,6 @@ class PreviewUI(QFrame):
         layout.setContentsMargins(10, 10, 10, 10)
         parent_layout.addWidget(frame, stretch)
         return frame
-
-    def _load_logo(self):
-        path = Path(__file__).resolve().parent.parent / "assets" / "AyoSORT.png"
-        if path.exists():
-            pixmap = QPixmap(str(path))
-            if not pixmap.isNull():
-                self.mini_logo.setPixmap(
-                    pixmap.scaled(
-                        150, 150, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
-                    )
-                )
-                return
-        self.mini_logo.setText("AyoSORT")
 
     def retranslate_ui(self):
         if self.file_list.count() == 0:

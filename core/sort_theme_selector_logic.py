@@ -67,7 +67,6 @@ class ThemeSelectorLogic:
         QLabel {{ color: {t["text"]}; }}
         QLabel[secondary='true'] {{ color: {t["text_muted"]}; }}
         QLabel#dropArea {{ background: transparent; color: {drop_color}; font-size: 18px; border: none; border-radius: {drop_radius}; padding: 15px; }}
-        QLabel#cornerLogo {{ min-width: 150px; min-height: 150px; padding: 0; background-color: {t["corner_bg"]}; border: 1px solid {t["border"]}; border-radius: 12px; }}
         QLabel#fileCountLabel {{ background-color: {t["corner_bg"]}; color: {t["text"]}; border: 1px solid {t["border"]}; border-radius: 8px; padding: 4px 8px; }}
         QPushButton {{ background-color: {t["button_bg"]}; color: {button_text}; border: 1px solid {t["border"]}; border-radius: 8px; padding: 8px 12px; }}
         QPushButton:hover {{ background-color: {t["button_hover"]}; color: {btn_hover_text}; border: {btn_hover_border}; }}
