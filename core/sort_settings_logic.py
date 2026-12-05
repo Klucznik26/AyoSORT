@@ -60,11 +60,11 @@ LANGUAGES = [
     ("Medžuslovjansky", "isv", "🌍"),
 ]
 
-_THEME_CODES = ["dark", "light", "creative", "relax", "arctic", "system"]
+_THEME_CODES = ["dark", "light", "creative", "relax", "arctic", "system", "emerald"]
 _CONFIG_DEFAULTS = {
     "destination_folder": None,
     "language": "pl",
-    "theme": "dark",
+    "theme": "emerald",
     "category_names": {"good": "", "mid": "", "bad": ""},
 }
 _TRANSLATION_CACHE = {}
@@ -195,7 +195,7 @@ class SettingsLogic:
 
     @staticmethod
     def get_theme() -> str:
-        return SettingsLogic.load().get("theme", "dark")
+        return SettingsLogic.load().get("theme", "emerald")
 
     @staticmethod
     def set_theme(code: str) -> None:
@@ -264,6 +264,13 @@ class SettingsLogic:
             json_file = SettingsLogic.base_dir() / "i18n" / "sort_pl.json"
         try:
             translations = json.loads(json_file.read_text(encoding="utf-8"))
+            if isinstance(translations, dict):
+                theme_path = SettingsLogic.base_dir() / "assets" / "ayo_theme_names.json"
+                try:
+                    names = json.loads(theme_path.read_text(encoding="utf-8"))
+                    translations.update(names.get(json_file.stem.removeprefix("sort_"), {}))
+                except (OSError, ValueError, UnicodeError) as exc:
+                    LOGGER.warning("Cannot read shared theme names: %s", exc)
             _TRANSLATION_CACHE[code] = translations if isinstance(translations, dict) else {}
         except (OSError, json.JSONDecodeError, UnicodeError) as exc:
             LOGGER.warning("Cannot read AyoSORT translations from %s: %s", json_file, exc)

@@ -248,7 +248,7 @@ class SettingsLogicTests(IsolatedSettingsTestCase):
         SettingsLogic.save({"language": "invalid", "theme": "invalid", "category_names": "invalid"})
         loaded = SettingsLogic.load()
         self.assertEqual(loaded["language"], "pl")
-        self.assertEqual(loaded["theme"], "dark")
+        self.assertEqual(loaded["theme"], "emerald")
         self.assertEqual(loaded["category_names"], {"good": "", "mid": "", "bad": ""})
         self.assertEqual(json.loads(self.config_path.read_text(encoding="utf-8")), loaded)
         self.assertEqual(list(self.config_path.parent.glob(".config-*.tmp")), [])

@@ -182,7 +182,6 @@ class SettingsUI(QFrame):
         from gui.sort_theme_selector_ui import ThemeSelectorUI
 
         dialog = ThemeSelectorUI(parent or self)
-        dialog.setStyleSheet(self.window().styleSheet())
         dialog.theme_selected.connect(self._apply_theme)
         try:
             dialog.exec()

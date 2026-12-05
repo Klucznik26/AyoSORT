@@ -51,6 +51,12 @@ THEME_DROP_RECIPES = {
         "secondary_key": "accent",
         "border_key": "border",
     },
+    "emerald": {
+        "base_key": "bg_panel_alt",
+        "primary_key": "accent",
+        "secondary_key": "button_hover",
+        "border_key": "border",
+    },
     "system": {
         "base_key": "field_bg",
         "primary_key": "accent",

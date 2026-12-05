@@ -1,0 +1,443 @@
+{
+  "az": {
+    "theme_dark": "Qaranlıq",
+    "theme_light": "İşıqlı",
+    "theme_creative": "Kreativ",
+    "theme_relax": "Rahat",
+    "theme_arctic": "Arktik",
+    "theme_system": "Sistem",
+    "theme_emerald": "Qara və zümrüd"
+  },
+  "bg": {
+    "theme_dark": "Тъмна",
+    "theme_light": "Светла",
+    "theme_creative": "Креативна",
+    "theme_relax": "Релакс",
+    "theme_arctic": "Арктическа",
+    "theme_system": "Системна",
+    "theme_emerald": "Черно и изумрудено"
+  },
+  "bs": {
+    "theme_dark": "Tamna",
+    "theme_light": "Svijetla",
+    "theme_creative": "Kreativna",
+    "theme_relax": "Opuštajuća",
+    "theme_arctic": "Arktička",
+    "theme_system": "Sistem",
+    "theme_emerald": "Crna i smaragdna"
+  },
+  "ca": {
+    "theme_dark": "Fosc",
+    "theme_light": "Clar",
+    "theme_creative": "Creatiu",
+    "theme_relax": "Relax",
+    "theme_arctic": "Àrtic",
+    "theme_system": "Sistema",
+    "theme_emerald": "Negre i maragda"
+  },
+  "cg": {
+    "theme_dark": "Tamna",
+    "theme_light": "Svijetla",
+    "theme_creative": "Kreativna",
+    "theme_relax": "Opuštajuća",
+    "theme_arctic": "Arktička",
+    "theme_system": "Sistemska",
+    "theme_emerald": "Crna i smaragdna"
+  },
+  "co": {
+    "theme_dark": "Scuru",
+    "theme_light": "Chjaru",
+    "theme_creative": "Creativu",
+    "theme_relax": "Rilassante",
+    "theme_arctic": "Articu",
+    "theme_system": "Sistema",
+    "theme_emerald": "Neru è smeraldu"
+  },
+  "cs": {
+    "theme_dark": "Tmavý",
+    "theme_light": "Světlý",
+    "theme_creative": "Kreativní",
+    "theme_relax": "Relaxační",
+    "theme_arctic": "Arktický",
+    "theme_system": "Systémový",
+    "theme_emerald": "Černá a smaragdová"
+  },
+  "da": {
+    "theme_dark": "Mørk",
+    "theme_light": "Lys",
+    "theme_creative": "Kreativ",
+    "theme_relax": "Afslappet",
+    "theme_arctic": "Arktisk",
+    "theme_system": "System",
+    "theme_emerald": "Sort og smaragd"
+  },
+  "de": {
+    "theme_dark": "Dunkel",
+    "theme_light": "Hell",
+    "theme_creative": "Kreativ",
+    "theme_relax": "Entspannt",
+    "theme_arctic": "Arktisch",
+    "theme_system": "System",
+    "theme_emerald": "Schwarz und Smaragd"
+  },
+  "el": {
+    "theme_dark": "Σκοτεινό",
+    "theme_light": "Φωτεινό",
+    "theme_creative": "Δημιουργικό",
+    "theme_relax": "Χαλαρωτικό",
+    "theme_arctic": "Αρκτικό",
+    "theme_system": "Σύστημα",
+    "theme_emerald": "Μαύρο και σμαραγδί"
+  },
+  "en": {
+    "theme_dark": "Dark",
+    "theme_light": "Light",
+    "theme_creative": "Creative",
+    "theme_relax": "Relaxing",
+    "theme_arctic": "Arctic",
+    "theme_system": "System",
+    "theme_emerald": "Black & Emerald"
+  },
+  "es": {
+    "theme_dark": "Oscuro",
+    "theme_light": "Claro",
+    "theme_creative": "Creativo",
+    "theme_relax": "Relajante",
+    "theme_arctic": "Ártico",
+    "theme_system": "Sistema",
+    "theme_emerald": "Negro y esmeralda"
+  },
+  "et": {
+    "theme_dark": "Tume",
+    "theme_light": "Hele",
+    "theme_creative": "Loominguline",
+    "theme_relax": "Lõõgastav",
+    "theme_arctic": "Arktiline",
+    "theme_system": "Süsteemne",
+    "theme_emerald": "Must ja smaragd"
+  },
+  "eu": {
+    "theme_dark": "Iluna",
+    "theme_light": "Argia",
+    "theme_creative": "Sormena",
+    "theme_relax": "Erlaxagarria",
+    "theme_arctic": "Artikoa",
+    "theme_system": "Sistema",
+    "theme_emerald": "Beltza eta esmeralda"
+  },
+  "fi": {
+    "theme_dark": "Tumma",
+    "theme_light": "Vaalea",
+    "theme_creative": "Luova",
+    "theme_relax": "Rentouttava",
+    "theme_arctic": "Arktinen",
+    "theme_system": "Järjestelmä",
+    "theme_emerald": "Musta ja smaragdi"
+  },
+  "fr": {
+    "theme_dark": "Sombre",
+    "theme_light": "Clair",
+    "theme_creative": "Créatif",
+    "theme_relax": "Relaxant",
+    "theme_arctic": "Arctique",
+    "theme_system": "Système",
+    "theme_emerald": "Noir et émeraude"
+  },
+  "ga": {
+    "theme_dark": "Dorchadas",
+    "theme_light": "Solas",
+    "theme_creative": "Cruthaitheach",
+    "theme_relax": "Suaimhneach",
+    "theme_arctic": "Artach",
+    "theme_system": "Córas",
+    "theme_emerald": "Dubh agus smaragaid"
+  },
+  "gl": {
+    "theme_dark": "Escuro",
+    "theme_light": "Claro",
+    "theme_creative": "Creativo",
+    "theme_relax": "Relax",
+    "theme_arctic": "Ártico",
+    "theme_system": "Sistema",
+    "theme_emerald": "Negro e esmeralda"
+  },
+  "hi": {
+    "theme_dark": "गहरी",
+    "theme_light": "हल्की",
+    "theme_creative": "रचनात्मक",
+    "theme_relax": "आरामदायक",
+    "theme_arctic": "आर्कटिक",
+    "theme_system": "सिस्टम",
+    "theme_emerald": "काला और पन्ना हरा"
+  },
+  "hr": {
+    "theme_dark": "Tamna",
+    "theme_light": "Svijetla",
+    "theme_creative": "Kreativna",
+    "theme_relax": "Opuštajuća",
+    "theme_arctic": "Arktička",
+    "theme_system": "Sustav",
+    "theme_emerald": "Crna i smaragdna"
+  },
+  "hu": {
+    "theme_dark": "Sötét",
+    "theme_light": "Világos",
+    "theme_creative": "Kreatív",
+    "theme_relax": "Lazító",
+    "theme_arctic": "Sarkvidéki",
+    "theme_system": "Rendszer",
+    "theme_emerald": "Fekete és smaragd"
+  },
+  "hy": {
+    "theme_dark": "Մութ",
+    "theme_light": "Լուսավոր",
+    "theme_creative": "Ստեղծագործական",
+    "theme_relax": "Հանգստացնող",
+    "theme_arctic": "Արկտիկական",
+    "theme_system": "Համակարգային",
+    "theme_emerald": "Սև և զմրուխտագույն"
+  },
+  "is": {
+    "theme_dark": "Dökkt",
+    "theme_light": "Ljóst",
+    "theme_creative": "Skapandi",
+    "theme_relax": "Rólegt",
+    "theme_arctic": "Heimskauta",
+    "theme_system": "Kerfi",
+    "theme_emerald": "Svart og smaragðsgrænt"
+  },
+  "isv": {
+    "theme_dark": "Temna",
+    "theme_light": "Svetla",
+    "theme_creative": "Kreativna",
+    "theme_relax": "Relaksna",
+    "theme_arctic": "Arktyčna",
+    "theme_system": "Sistemna",
+    "theme_emerald": "Črny i smaragdovy"
+  },
+  "it": {
+    "theme_dark": "Scuro",
+    "theme_light": "Chiaro",
+    "theme_creative": "Creativo",
+    "theme_relax": "Relax",
+    "theme_arctic": "Artico",
+    "theme_system": "Sistema",
+    "theme_emerald": "Nero e smeraldo"
+  },
+  "ja": {
+    "theme_dark": "ダーク",
+    "theme_light": "ライト",
+    "theme_creative": "クリエイティブ",
+    "theme_relax": "リラックス",
+    "theme_arctic": "アークティック",
+    "theme_system": "システム",
+    "theme_emerald": "ブラック＆エメラルド"
+  },
+  "ka": {
+    "theme_dark": "ბნელი",
+    "theme_light": "ნათელი",
+    "theme_creative": "კრეატიული",
+    "theme_relax": "მშვიდი",
+    "theme_arctic": "არქტიკული",
+    "theme_system": "სისტემური",
+    "theme_emerald": "შავი და ზურმუხტისფერი"
+  },
+  "kk": {
+    "theme_dark": "Қараңғы",
+    "theme_light": "Ашық",
+    "theme_creative": "Креативті",
+    "theme_relax": "Релакс",
+    "theme_arctic": "Арктикалық",
+    "theme_system": "Жүйелік",
+    "theme_emerald": "Қара және зүбәржат"
+  },
+  "lb": {
+    "theme_dark": "Däischter",
+    "theme_light": "Hell",
+    "theme_creative": "Kreativ",
+    "theme_relax": "Relax",
+    "theme_arctic": "Arktesch",
+    "theme_system": "System",
+    "theme_emerald": "Schwaarz a Smaragd"
+  },
+  "lt": {
+    "theme_dark": "Tamsi",
+    "theme_light": "Šviesi",
+    "theme_creative": "Kūrybinė",
+    "theme_relax": "Atpalaiduojanti",
+    "theme_arctic": "Arktinė",
+    "theme_system": "Sistemos",
+    "theme_emerald": "Juoda ir smaragdinė"
+  },
+  "lv": {
+    "theme_dark": "Tumšs",
+    "theme_light": "Gaišs",
+    "theme_creative": "Radošs",
+    "theme_relax": "Relaksējošs",
+    "theme_arctic": "Arktiskais",
+    "theme_system": "Sistēmas",
+    "theme_emerald": "Melns un smaragda zaļš"
+  },
+  "mk": {
+    "theme_dark": "Темна",
+    "theme_light": "Светла",
+    "theme_creative": "Креативна",
+    "theme_relax": "Опуштена",
+    "theme_arctic": "Арктичка",
+    "theme_system": "Системска",
+    "theme_emerald": "Црна и смарагдна"
+  },
+  "mo": {
+    "theme_dark": "Întunecată",
+    "theme_light": "Luminoasă",
+    "theme_creative": "Creativă",
+    "theme_relax": "Relaxantă",
+    "theme_arctic": "Arctică",
+    "theme_system": "De sistem",
+    "theme_emerald": "Negru și smarald"
+  },
+  "mt": {
+    "theme_dark": "Skur",
+    "theme_light": "Dawl",
+    "theme_creative": "Kreattiv",
+    "theme_relax": "Rilassanti",
+    "theme_arctic": "Artiku",
+    "theme_system": "Sistema",
+    "theme_emerald": "Iswed u żmerald"
+  },
+  "nl": {
+    "theme_dark": "Donker",
+    "theme_light": "Licht",
+    "theme_creative": "Creatief",
+    "theme_relax": "Relax",
+    "theme_arctic": "Arctisch",
+    "theme_system": "Systeem",
+    "theme_emerald": "Zwart en smaragd"
+  },
+  "no": {
+    "theme_dark": "Mørk",
+    "theme_light": "Lys",
+    "theme_creative": "Kreativ",
+    "theme_relax": "Avslappet",
+    "theme_arctic": "Arktisk",
+    "theme_system": "System",
+    "theme_emerald": "Svart og smaragd"
+  },
+  "pl": {
+    "theme_dark": "Ciemny",
+    "theme_light": "Jasny",
+    "theme_creative": "Kreatywny",
+    "theme_relax": "Relaksacyjny",
+    "theme_arctic": "Arktyczny",
+    "theme_system": "Systemowy",
+    "theme_emerald": "Czerń i szmaragd"
+  },
+  "pt": {
+    "theme_dark": "Escuro",
+    "theme_light": "Claro",
+    "theme_creative": "Criativo",
+    "theme_relax": "Relaxante",
+    "theme_arctic": "Ártico",
+    "theme_system": "Sistema",
+    "theme_emerald": "Preto e esmeralda"
+  },
+  "ro": {
+    "theme_dark": "Întunecat",
+    "theme_light": "Luminos",
+    "theme_creative": "Creativ",
+    "theme_relax": "Relaxant",
+    "theme_arctic": "Arctic",
+    "theme_system": "Sistem",
+    "theme_emerald": "Negru și smarald"
+  },
+  "sk": {
+    "theme_dark": "Tmavý",
+    "theme_light": "Svetlý",
+    "theme_creative": "Kreatívny",
+    "theme_relax": "Relax",
+    "theme_arctic": "Arktický",
+    "theme_system": "Systémový",
+    "theme_emerald": "Čierna a smaragdová"
+  },
+  "sl": {
+    "theme_dark": "Temna",
+    "theme_light": "Svetla",
+    "theme_creative": "Ustvarjalna",
+    "theme_relax": "Sproščujoča",
+    "theme_arctic": "Arktična",
+    "theme_system": "Sistemska",
+    "theme_emerald": "Črna in smaragdna"
+  },
+  "sq": {
+    "theme_dark": "E errët",
+    "theme_light": "E hapur",
+    "theme_creative": "Krijuese",
+    "theme_relax": "Qetësuese",
+    "theme_arctic": "Arktike",
+    "theme_system": "Sistemi",
+    "theme_emerald": "E zezë dhe smerald"
+  },
+  "sr": {
+    "theme_dark": "Тамна",
+    "theme_light": "Светла",
+    "theme_creative": "Креативна",
+    "theme_relax": "Опуштајућа",
+    "theme_arctic": "Арктичка",
+    "theme_system": "Систем",
+    "theme_emerald": "Црна и смарагдна"
+  },
+  "sv": {
+    "theme_dark": "Mörkt",
+    "theme_light": "Ljust",
+    "theme_creative": "Kreativt",
+    "theme_relax": "Avslappnat",
+    "theme_arctic": "Arktisk",
+    "theme_system": "System",
+    "theme_emerald": "Svart och smaragd"
+  },
+  "sw": {
+    "theme_dark": "Giza",
+    "theme_light": "Nyeupe",
+    "theme_creative": "Ubunifu",
+    "theme_relax": "Kupumzika",
+    "theme_arctic": "Aktiki",
+    "theme_system": "Mfumo",
+    "theme_emerald": "Nyeusi na kijani zumaridi"
+  },
+  "tg": {
+    "theme_dark": "Торик",
+    "theme_light": "Равшан",
+    "theme_creative": "Эҷодӣ",
+    "theme_relax": "Ором",
+    "theme_arctic": "Арктикӣ",
+    "theme_system": "Системавӣ",
+    "theme_emerald": "Сиёҳ ва зумуррадӣ"
+  },
+  "tr": {
+    "theme_dark": "Koyu",
+    "theme_light": "Açık",
+    "theme_creative": "Yaratıcı",
+    "theme_relax": "Rahatlatıcı",
+    "theme_arctic": "Arktik",
+    "theme_system": "Sistem",
+    "theme_emerald": "Siyah ve zümrüt"
+  },
+  "uk": {
+    "theme_dark": "Темна",
+    "theme_light": "Світла",
+    "theme_creative": "Креативна",
+    "theme_relax": "Релакс",
+    "theme_arctic": "Арктична",
+    "theme_system": "Системна",
+    "theme_emerald": "Чорний і смарагдовий"
+  },
+  "uz": {
+    "theme_dark": "Qorong'i",
+    "theme_light": "Yorug'",
+    "theme_creative": "Ijodiy",
+    "theme_relax": "Tinchlantiruvchi",
+    "theme_arctic": "Arktik",
+    "theme_system": "Tizimli",
+    "theme_emerald": "Qora va zumrad"
+  }
+}
