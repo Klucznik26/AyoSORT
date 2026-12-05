@@ -9,20 +9,21 @@ from gui.sort_settings_ui import SettingsUI
 
 
 class SortWorkspaceUI(QWidget):
-    def __init__(self, version: str, on_drop_callback=None, parent=None):
+    def __init__(self, version: str, on_drop_callback=None, parent=None, *, preview_width=270):
         super().__init__(parent)
         self.settings_ui = SettingsUI(version, self)
         self.batch_ui = BatchUI(self)
         self.file_drop_ui = FileDropUI(on_drop_callback, self)
         self.preview_ui = PreviewUI(self)
+        self.preview_ui.setFixedWidth(max(260, int(preview_width)))
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(10, 10, 10, 10)
         layout.setSpacing(10)
         layout.addWidget(self.settings_ui)
         layout.addWidget(self.batch_ui)
-        layout.addWidget(self.file_drop_ui)
-        layout.addWidget(self.preview_ui)
+        layout.addWidget(self.file_drop_ui, 1)
+        layout.addWidget(self.preview_ui, 0)
 
     def retranslate_ui(self):
         self.settings_ui.retranslate_ui()

@@ -39,13 +39,9 @@ class PreviewUI(QFrame):
         self.mid_glass.layout().addWidget(self.file_list)
 
     def _create_glass(self, parent_layout, stretch):
-        frame = QFrame()
-        frame.setStyleSheet(
-            "QFrame { background-color: rgba(150, 150, 150, 0.1); border-radius: 12px; border: 1px solid rgba(150, 150, 150, 0.15); }"
-        )
-        frame.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        frame = QFrame(objectName="glassPanel")
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setContentsMargins(8, 8, 8, 8)
         parent_layout.addWidget(frame, stretch)
         return frame
 

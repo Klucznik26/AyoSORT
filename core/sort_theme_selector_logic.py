@@ -60,6 +60,7 @@ class ThemeSelectorLogic:
         QWidget {{ color: {t["text"]}; font-size: 11px; }}
         QWidget#main_widget, QMainWindow {{ background-color: {t["bg_main"]}; }}
         QFrame#leftPanel, QFrame#rightPanel {{ background: {panel_bg}; border: 1px solid {panel_border}; border-radius: 14px; }}
+        QFrame#glassPanel {{ background: {panel_bg}; border: 1px solid {panel_border}; border-radius: 12px; }}
         QFrame#narrowPanel {{ background: {narrow_bg}; border: 1px solid {narrow_border}; border-radius: 14px; }}
         QFrame#destinationBanner {{ background: {t["field_bg"]}; border: 1px solid {t["accent"]}; border-radius: 12px; }}
         QLabel#destinationTitle {{ color: {t["accent"]}; font-weight: bold; font-size: 12px; }}

@@ -78,7 +78,7 @@ class FileDropUI(QFrame):
     def __init__(self, on_drop_callback=None, parent=None):
         super().__init__(parent)
         self.setObjectName("rightPanel")
-        self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Expanding)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(15, 15, 15, 15)
         layout.setSpacing(8)
@@ -122,21 +122,6 @@ class FileDropUI(QFrame):
 
     def _fit(self):
         self.drop_label.fit_to_window()
-
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        # The panel width is part of AyoSORT's original four-column composition.
-        # Keep it based on the full panel height; viewer controls must not alter
-        # the proportions designed for the vertical panels.
-        original_drop_height = event.size().height() - 30
-        available_view_height = event.size().height() - 175
-        if original_drop_height <= 0 or available_view_height <= 0:
-            return
-        drop_width = int(original_drop_height * (2 / 3))
-        panel_width = drop_width + 30
-        if self.width() != panel_width:
-            self.setFixedWidth(panel_width)
-        self.drop_label.setFixedSize(drop_width, available_view_height)
 
     def retranslate_ui(self):
         self.drop_label.retranslate_ui()
