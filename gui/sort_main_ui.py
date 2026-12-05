@@ -81,11 +81,6 @@ class MainUI(QMainWindow):
         self._layout = QHBoxLayout(self._central)
         self._layout.setContentsMargins(0, 0, 0, 0)  # Workspace owns the shared 10px outer margin
         self._layout.setSpacing(10)
-        # Do not reserve an empty status strip below the workspace.
-        status = self.statusBar()
-        status.setSizeGripEnabled(False)
-        status.messageChanged.connect(lambda message: status.setVisible(bool(message)))
-        status.hide()
         self.key_map = {
             Qt.Key.Key_1: "good",
             Qt.Key.Key_2: "mid",
@@ -128,8 +123,6 @@ class MainUI(QMainWindow):
         self._setup_sort_shortcuts()
         self._setup_undo_shortcuts()
         self.retranslate_ui()
-        if self.session_logic.restored:
-            self.statusBar().showMessage(SettingsLogic.tr("session_restored", "Previous sorting session restored"), 6000)
 
     def _build_startup_ui(self):
         self._startup_widget = QFrame(self)
@@ -345,22 +338,29 @@ class MainUI(QMainWindow):
         task.signals.progress.connect(self._on_automatic_progress)
         task.signals.finished.connect(self._on_automatic_finished)
         self._sort_task = task
-        self.statusBar().showMessage(f"0 / {total}")
+        self.workspace_ui.batch_ui.btn_sort.setText(f"{SettingsLogic.tr('btn_sort')}: 0 / {total}")
         QThreadPool.globalInstance().start(task)
 
     @Slot(int, int)
     def _on_automatic_progress(self, done, total):
-        self.statusBar().showMessage(f"{done} / {total}")
+        self.workspace_ui.batch_ui.btn_sort.setText(f"{SettingsLogic.tr('btn_sort')}: {done} / {total}")
 
     @Slot(int, str)
     def _on_automatic_finished(self, count, error):
         self._sort_task = None
         self._set_sort_busy(False)
         self._refresh_state(selected_path=self._automatic_selection)
-        self.statusBar().showMessage(f"{SettingsLogic.tr('btn_sort')}: {count}", 6000)
+        button = self.workspace_ui.batch_ui.btn_sort
+        label = SettingsLogic.tr("btn_sort")
+        button.setText(f"{label}: {count}")
+        QTimer.singleShot(3000, self._reset_sort_button_label)
         if error:
             QMessageBox.critical(self, SettingsLogic.tr("error_title"),
                                  SettingsLogic.tr("msg_error_copy").format(e=error))
+
+    def _reset_sort_button_label(self):
+        if not self._sort_in_progress and self.workspace_ui is not None:
+            self.workspace_ui.batch_ui.btn_sort.setText(SettingsLogic.tr("btn_sort"))
 
     def closeEvent(self, event):
         if self._sort_in_progress:
