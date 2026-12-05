@@ -30,7 +30,7 @@ class SettingsUI(QFrame):
         self.btn_language = self._create_button()
         self.btn_language.clicked.connect(self.show_language_dialog)
         self.btn_theme = self._create_button()
-        self.btn_theme.clicked.connect(self.show_theme_dialog)
+        self.btn_theme.clicked.connect(self.show_preferences_dialog)
         self.btn_close = self._create_button()
         self.btn_close.setProperty("danger", True)
         self.btn_close.clicked.connect(self.close_requested.emit)
@@ -142,7 +142,7 @@ class SettingsUI(QFrame):
     def retranslate_ui(self):
         self.btn_info.setToolTip(SettingsLogic.tr("info_title", "Info"))
         self.btn_language.setToolTip(SettingsLogic.tr("label_language", "Language"))
-        self.btn_theme.setToolTip(SettingsLogic.tr("label_theme", "Theme"))
+        self.btn_theme.setToolTip(SettingsLogic.tr("settings_title", "Settings"))
         self.btn_close.setToolTip(SettingsLogic.tr("btn_close", "Close"))
 
     def show_info_dialog(self):
@@ -157,13 +157,25 @@ class SettingsUI(QFrame):
         dialog.language_selected.connect(self._apply_language)
         dialog.exec()
 
-    def show_theme_dialog(self):
+    def show_preferences_dialog(self):
+        from gui.sort_preferences_ui import SortPreferencesUI
+
+        dialog = SortPreferencesUI(self, theme_action=self.show_theme_dialog)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
+
+    def show_theme_dialog(self, parent=None):
         from gui.sort_theme_selector_ui import ThemeSelectorUI
 
-        dialog = ThemeSelectorUI(self)
+        dialog = ThemeSelectorUI(parent or self)
         dialog.setStyleSheet(self.window().styleSheet())
         dialog.theme_selected.connect(self._apply_theme)
-        dialog.exec()
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
 
     def _apply_language(self, code: str):
         try:
