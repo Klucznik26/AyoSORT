@@ -2,19 +2,22 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
 import argparse
+import runpy
 import zipfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+APP_VERSION = runpy.run_path(str(PROJECT_ROOT / "core" / "sort_version.py"))["APP_VERSION"]
 INCLUDED_FILES = {
     "AyoSort.py",
     "LICENSE",
     "README.md",
+    "RELEASE_CHECKLIST.md",
     "requirements.txt",
     "pyproject.toml",
     "run.sh",
 }
-INCLUDED_DIRECTORIES = {"assets", "config", "core", "gui", "i18n", "screenshots"}
+INCLUDED_DIRECTORIES = {"assets", "config", "core", "docs", "gui", "i18n", "screenshots"}
 EXCLUDED_PARTS = {".git", ".pytest_cache", ".ruff_cache", "__pycache__", ".venv", "venv", "dist", "build"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".zip"}
 
@@ -43,7 +46,7 @@ def build_archive(version: str) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description="Build a clean AyoSORT release archive")
-    parser.add_argument("--version", default="1.8.1")
+    parser.add_argument("--version", default=APP_VERSION)
     args = parser.parse_args()
     archive = build_archive(args.version)
     print(archive)

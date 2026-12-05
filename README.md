@@ -1,4 +1,4 @@
-# AyoSORT 1.8.1 – Intelligent Image Sorting 🚀🖼️
+# AyoSORT 1.8.5 – Intelligent Image Sorting 🚀🖼️
 
 [![CI](https://github.com/Klucznik26/AyoSORT/actions/workflows/ci.yml/badge.svg)](https://github.com/Klucznik26/AyoSORT/actions/workflows/ci.yml)
 
@@ -10,10 +10,10 @@ Part of the **Ayo Ecosystem**.
 
 ---
 
-## 📸 AyoSORT 1.8.1 Preview
+## 📸 Interface preview (1.8.1 archive)
 
-The screenshots below show the current interface with the image viewer toolbar,
-sorting destination panel, image queue and all six available themes.
+The screenshots below are retained from version 1.8.1 and do not show the
+redesigned 1.8.5 interface. The updated gallery is pending.
 
 ### Main Interface Themes
 
@@ -33,7 +33,33 @@ sorting destination panel, image queue and all six available themes.
 
 ---
 
-## 🆕 What’s New in 1.8.1
+## 🆕 What's New in 1.8.5
+
+### Shared Ayo interface
+
+* Qt Quick animated image fan with a QWidget fallback; wheel navigation and eight queue ordering modes.
+* File cards synchronized with the selected image, including shared silver hover animations.
+* Burnt-steel sidebar, SVG navigation icons, animated AyoSORT signature, and shared theme and language cabochons.
+* Seven shared palettes, including Black & Emerald as the default for new installations.
+* Destination settings moved into the settings dialog; shared styled folder picker.
+* Fixed 270 px right column with elastic central workspace.
+
+### Automatic image sorting
+
+* Six independent batch methods: format, orientation, aspect ratio, file size, transparency and animation.
+* Copies are grouped under `SORT/Automatic/<method>/<category>` without overwriting existing files or consuming the manual queue.
+* Grouped undo, recovery of recorded copies after restart, background processing and progress reporting.
+* EXIF-aware orientation and actual alpha-channel inspection.
+
+See [automatic sorting](docs/AUTOMATIC_SORT.md) for the detailed behavior and limitations.
+
+### Localization and verification
+
+* Repaired all 49 base localization catalogs and localized shared theme, queue, action and folder-picker labels.
+* All 63 tests passed on Fedora in 1.480 seconds at the pre-version-bump commit `a39d9dd`, with offscreen Qt and software Qt Quick.
+* See [localization audit](docs/LOCALIZATION_AUDIT.md) and [1.8.5 release preparation record](docs/RELEASE_1.8.5.md). The full release gate is not yet closed.
+
+## What’s New in 1.8.1
 
 ### Safer sessions and destinations
 
@@ -77,8 +103,8 @@ sorting destination panel, image queue and all six available themes.
 
 ### 🌍 Massive Localization (i18n) Overhaul
 
-* **49 Languages Fully Supported:** All translations verified and unified
-* **Standardized ISO Codes:** Fully compliant with ISO 639-1
+* **49 Language Catalogs:** Shared localization keys and terminology; see the current audit for verification status
+* **Locale Identifiers:** Standardized application locale codes, including compatibility identifiers
 * **Unified Translation Keys:** Consistent keys across all `.json` files
 * **Improved Language Selector Layout:** Clean grid-based UI
 
@@ -132,6 +158,7 @@ Color-based transitions during sorting
 * Creative Theme
 * System Theme
 * Arctic Theme
+* Black & Emerald Theme
 
 All dialogs use non-native Qt rendering for full styling and localization control.
 
@@ -160,7 +187,9 @@ All dialogs use non-native Qt rendering for full styling and localization contro
 ## 🏗️ Architecture
 
 * Modular GUI structure
-* ThemeManager styling system
+* Shared theme palettes and stylesheet system
+* Qt Quick/QML preview fan with QWidget fallback
+* Separate automatic classification and session logic
 * Internal Qt translation layer
 * Non-native Qt dialogs
 * `pathlib`-based file handling
@@ -171,7 +200,8 @@ All dialogs use non-native Qt rendering for full styling and localization contro
 ## 🛠 Technology
 
 * Python 3.10+
-* PySide6 (Qt for Python)
+* PySide6 (Qt for Python), Qt Quick/QML
+* Pillow for image metadata and classification
 * Developed on Linux (Fedora / openSUSE)
 * GitHub Actions CI with Ruff and pytest on Python 3.10 and 3.12
 

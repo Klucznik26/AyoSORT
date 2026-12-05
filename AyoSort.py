@@ -7,11 +7,13 @@ import sys
 from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import QApplication
 
+from core.sort_version import APP_VERSION
+
 
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("AyoSORT")
-    app.setApplicationVersion("1.8.1")
+    app.setApplicationVersion(APP_VERSION)
     font = app.font()
     families = set(QFontDatabase.families())
     preferred = ["DejaVu Sans", "Noto Sans", "Liberation Sans"]

@@ -8,6 +8,7 @@ from core.sort_automatic_logic import AUTO_MODES
 from core.sort_session_logic import SortSessionLogic
 from core.sort_settings_logic import SettingsLogic
 from core.sort_theme_selector_logic import ThemeSelectorLogic
+from core.sort_version import APP_VERSION
 from gui.sort_file_dialog_ui import create_directory_dialog
 from gui.sort_image_viewer_ui import CompareImagesDialog
 from gui.sort_preview_widgets import PreviewOverlayWidget
@@ -63,7 +64,7 @@ class AutomaticTask(QRunnable):
 
 
 class MainUI(QMainWindow):
-    VERSION = "1.8.1"
+    VERSION = APP_VERSION
 
     def __init__(self):
         super().__init__()

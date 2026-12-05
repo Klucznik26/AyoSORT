@@ -1,7 +1,7 @@
 # AyoSORT localization audit
 
 Date: 2026-12-05. Baseline: `6235d1a` (experiment/qtquick).
-Application version remains 1.8.1.
+The audit began on version 1.8.1; the repaired catalogs are included in 1.8.5.
 
 ## Findings and repairs
 
@@ -43,8 +43,9 @@ All localization regression tests and directory header/navigation tests passed.
 The overall suite reported seven subtest errors in a single older Qt Quick
 background test, caused by calling the nonexistent QQuickWidget.clearColor()
 getter. The test now uses QQuickWidget.quickWindow().color(); the corrected
-full suite must be rerun. No application behavior was changed by that fix. The mandatory release gate remains open:
-run the full tests, launch each locale, review wording/terminology and layout
+full suite was rerun on Fedora at `a39d9dd`: 63/63 passed in 1.480 s.
+No application behavior was changed by that fix. The mandatory release gate remains open:
+launch each locale, review wording/terminology and layout
 including long labels and Hindi glyph coverage. Review Qt-generated context
 menus, message box buttons and platform/OS diagnostic strings separately;
 they are not all controlled by the application catalogs. Stable English
