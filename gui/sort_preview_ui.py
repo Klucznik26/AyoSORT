@@ -7,7 +7,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QFrame, QLabel, QListWidget, QSizePolicy, QVBoxLayout
 
 from core.sort_settings_logic import SettingsLogic
-from gui.sort_preview_widgets import PreviewFanWidget
+from gui.sort_quick_preview_ui import PreviewFanWidget
 
 
 class PreviewUI(QFrame):

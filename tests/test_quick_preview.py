@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Marek Zubrzycki (Klucznik MZ)
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from PySide6.QtGui import QImage
+from PySide6.QtWidgets import QApplication
+
+from gui.sort_quick_preview_ui import PreviewFanWidget
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QUICK_BACKEND", "software")
+
+
+class PreviewFanTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def test_fallback_keeps_preview_contract(self):
+        with patch.dict(os.environ, {"AYOSORT_DISABLE_QTQUICK": "1"}):
+            widget = PreviewFanWidget()
+            try:
+                widget.set_images(["a", "b", "c", "d", "e", "f"])
+                self.assertEqual(widget.paths, ["a", "b", "c", "d", "e"])
+                self.assertFalse(widget.quick_active)
+                self.assertEqual(widget._fallback.paths, widget.paths)
+                widget.set_images([])
+                self.assertTrue(widget.isHidden())
+            finally:
+                widget.close()
+
+    def test_qml_component_loads(self):
+        with patch.dict(os.environ, {"AYOSORT_DISABLE_QTQUICK": "0"}), tempfile.TemporaryDirectory() as tmp:
+            image = QImage(16, 16, QImage.Format.Format_RGB32)
+            image.fill(0xFF123456)
+            paths = [str(Path(tmp) / name) for name in ("a.png", "b.png")]
+            for path in paths:
+                self.assertTrue(image.save(path))
+            widget = PreviewFanWidget()
+            try:
+                self.assertTrue(widget.quick_active)
+                widget.set_images(paths)
+                self.assertEqual(widget._root.property("count"), 2)
+                widget.set_images([])
+                self.assertEqual(widget._root.property("count"), 0)
+                self.assertTrue(widget.isHidden())
+            finally:
+                widget.close()
